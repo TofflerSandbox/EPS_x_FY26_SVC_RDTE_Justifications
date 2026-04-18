@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DLA EPS ↔ Service R&D Cross-Reference | FY2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B2048;--navy2:#122538;--steel:#1A3F72;--steelLt:#2660A0;--steelXLt:#D4E4F4;
+  --amber:#C8952A;--amberLt:#E8B040;--amberXLt:#FEF0D0;
+  --bg:#F0EEE8;--bg2:#FFFFFF;--bg3:#ECEAE4;--border:#CEC9BE;
+  --text:#0F1A26;--text2:#2A3D50;--text3:#6A7C8E;
+  --army:#1A5218;--armyLt:#D4EDCE;--armyBdr:#82C99F;
+  --nvy:#0B2F60;--nvyLt:#C8DCEF;--nvyBdr:#7EB3D8;
+  --soc:#5C2800;--socLt:#FDEBD0;--socBdr:#FAD7A0;
+  --grn:#155A30;--grnLt:#D0ECD8;--grnBdr:#6DB88A;
+  --red:#8B1A1A;--redLt:#FADADD;--redBdr:#E8938B;
+  --pur:#4A1F5C;--purLt:#E8DAEF;--purBdr:#BB8FCE;
+  --gld:#7A5E00;--gldLt:#FEF9E7;--gldBdr:#F7DC6F;
+  --shadow:0 2px 12px rgba(0,0,0,.08);
+  --shadow-lg:0 6px 24px rgba(0,0,0,.13);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:'Raleway',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* ══ TOPNAV ══ */
+.tnav{position:sticky;top:0;z-index:500;background:var(--navy);border-bottom:2px solid var(--amberLt);height:50px;display:flex;align-items:center;gap:14px;padding:0 24px}
+.tnav-logo svg{opacity:.95;flex-shrink:0;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+.tnav-logo{font-family:'Raleway',sans-serif;font-size:.82rem;font-weight:700;color:#fff;white-space:nowrap;flex-shrink:0}
+.tnav-logo em{color:var(--amberLt);font-style:normal}
+.tnav-div{width:1px;height:18px;background:rgba(255,255,255,.15);flex-shrink:0}
+.tnav-crumb{font-size:.72rem;color:rgba(255,255,255,.45);flex:1;display:flex;align-items:center;gap:5px;overflow:hidden}
+.tnav-crumb .cur{color:rgba(255,255,255,.9);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tnav-crumb .sep{opacity:.3}
+.tnav-crumb span{cursor:pointer}
+.tnav-crumb span:hover{color:rgba(255,255,255,.75)}
+.nbtn{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.8);font-size:.7rem;font-weight:500;padding:4px 10px;border-radius:5px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .15s;flex-shrink:0}
+.nbtn:hover{background:rgba(255,255,255,.16)}
+
+/* ══ VIEWS ══ */
+.view{display:none}.view.active{display:block}
+
+/* ══ HOME HERO ══ */
+.hero{background:var(--navy2);padding:36px 32px 30px;border-bottom:1px solid rgba(255,255,255,.06)}
+.hero h1{font-family:'Libre Baskerville',serif;font-size:1.65rem;font-weight:700;color:#fff;line-height:1.2;margin-bottom:10px}
+.hero h1 em{color:var(--amberLt);font-style:italic}
+.hero p{font-size:.86rem;color:rgba(255,255,255,.58);max-width:780px;line-height:1.7}
+
+/* ══ BODY ══ */
+.body{max-width:1200px;margin:0 auto;padding:24px 28px 64px}
+
+/* ══ SOURCE PANEL ══ */
+.srcpanel{background:var(--bg2);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:22px;box-shadow:var(--shadow)}
+.srcpanel-hdr{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;background:var(--bg3);border-bottom:1px solid var(--border);cursor:pointer;user-select:none}
+.srcpanel-hdr-left{display:flex;align-items:center;gap:8px}
+.srcpanel-label{font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--text3)}
+.srcpanel-toggle{font-size:.7rem;color:var(--text3);transition:transform .2s}
+.srcpanel.open .srcpanel-toggle{transform:rotate(180deg)}
+.srcpanel-body{display:none;padding:14px 16px}
+.srcpanel.open .srcpanel-body{display:block}
+.src-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.src-card{border:1px solid var(--border);border-radius:8px;overflow:hidden;transition:box-shadow .12s}
+.src-card:hover{box-shadow:var(--shadow)}
+.src-card-hdr{display:flex;align-items:center;gap:7px;padding:8px 12px;background:var(--bg3);border-bottom:1px solid var(--border)}
+.src-badge{font-size:.6rem;font-weight:700;padding:2px 6px;border-radius:3px;background:var(--navy);color:#fff;white-space:nowrap;text-transform:uppercase}
+.src-title{font-size:.76rem;font-weight:500;color:var(--navy);flex:1;line-height:1.3}
+.src-card-body{padding:9px 12px}
+.src-desc{font-size:.71rem;color:var(--text3);line-height:1.45;margin-bottom:8px}
+.src-link{display:inline-flex;align-items:center;gap:4px;font-size:.68rem;font-weight:500;color:var(--steelLt);text-decoration:none;border:1px solid var(--nvyBdr);border-radius:4px;padding:2px 8px;transition:background .1s,color .1s}
+.src-link:hover{background:var(--nvyLt);color:var(--nvy)}
+
+/* ══ STATS ROW ══ */
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:22px}
+.stat{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:13px 15px;cursor:pointer;transition:box-shadow .12s,border-color .12s}
+.stat:hover{box-shadow:var(--shadow);border-color:var(--steelLt)}
+.stat .n{font-family:'Libre Baskerville',serif;font-size:1.6rem;font-weight:700;color:var(--navy);line-height:1}
+.stat .l{font-size:.67rem;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;margin-top:4px;line-height:1.3}
+.stat .arrow{font-size:.68rem;color:var(--steelLt);margin-top:6px;opacity:0;transition:opacity .15s}
+.stat:hover .arrow{opacity:1}
+
+/* ══ FILTER ROW ══ */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;align-items:center}
+.fl{font-size:.66rem;font-weight:600;text-transform:uppercase;letter-spacing:.09em;color:var(--text3);flex-shrink:0}
+.ftabs{display:flex;gap:2px;background:var(--bg2);border:1px solid var(--border);border-radius:7px;padding:3px}
+.ftab{font-size:.72rem;font-weight:500;padding:4px 10px;border-radius:5px;border:none;background:none;cursor:pointer;color:var(--text2);transition:background .12s,color .12s;white-space:nowrap}
+.ftab.on{background:var(--navy);color:#fff}
+.ftab:hover:not(.on){background:var(--bg3)}
+
+/* ══ LEGEND ══ */
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.leg{display:flex;align-items:center;gap:5px;font-size:.7rem;color:var(--text2);cursor:pointer;padding:3px 8px;border-radius:12px;border:1px solid transparent;transition:border-color .12s,background .12s}
+.leg:hover{border-color:var(--border);background:var(--bg2)}
+.ls{width:12px;height:12px;border-radius:3px;flex-shrink:0}
+
+/* ══ FINDINGS ══ */
+.findings{display:flex;flex-direction:column;gap:13px}
+.fc{background:var(--bg2);border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:box-shadow .15s}
+.fc:hover{box-shadow:var(--shadow)}
+.fc.pri{border-left:4px solid var(--red)}
+.fc.hi {border-left:4px solid var(--amber)}
+.fc.mod{border-left:4px solid var(--steel)}
+
+/* Header row */
+.fc-hdr{display:flex;align-items:flex-start;gap:11px;padding:13px 16px;cursor:pointer;user-select:none;transition:background .1s}
+.fc-hdr:hover{background:var(--bg3)}
+.eps-pill{font-family:'IBM Plex Mono',monospace;font-size:.61rem;font-weight:500;background:var(--navy);color:#fff;border-radius:4px;padding:3px 8px;white-space:nowrap;flex-shrink:0;margin-top:3px;cursor:pointer;transition:background .12s}
+.eps-pill:hover{background:var(--steelLt)}
+.eps-pill[data-eps]{text-decoration:underline;text-underline-offset:2px}
+.fc-mid{flex:1;min-width:0}
+.fc-title{font-size:.88rem;font-weight:600;color:var(--navy);margin-bottom:3px;line-height:1.3}
+.fc-sub{font-size:.74rem;color:var(--text3);line-height:1.45;margin-bottom:7px}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{font-size:.61rem;font-weight:600;padding:2px 7px;border-radius:10px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;cursor:pointer;transition:opacity .12s}
+.tag:hover{opacity:.75}
+.t-army{background:var(--armyLt);color:var(--army);border:1px solid var(--armyBdr)}
+.t-navy{background:var(--nvyLt);color:var(--nvy);border:1px solid var(--nvyBdr)}
+.t-socom{background:var(--socLt);color:var(--soc);border:1px solid var(--socBdr)}
+.t-af{background:#D6DCF0;color:#2C3E6B;border:1px solid #9AAAD4}
+.t-dhp{background:#E8D8F5;color:#4A0E8F;border:1px solid #B99CD8}
+.t-sf{background:#C8D5E8;color:#0A2342;border:1px solid #8AAAC8}
+.t-darpa{background:#D0D0D8;color:#1A1A2E;border:1px solid #9090A8}
+.t-mc{background:#FFD8D8;color:#8B1A1A;border:1px solid #D49090}
+.eps-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;cursor:pointer;transition:box-shadow .15s,border-color .15s;position:relative}
+.eps-card:active{transform:scale(.98)}
+.eps-num{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text3);margin-bottom:4px}
+.eps-name{font-size:.95rem;font-weight:700;color:var(--text1);margin-bottom:6px;line-height:1.25}
+.eps-desc{font-size:.75rem;color:var(--text2);line-height:1.4;margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.eps-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.eps-finding-count{font-size:.65rem;font-weight:600;background:var(--accentLt);color:var(--accent);border:1px solid var(--accentBdr);border-radius:20px;padding:2px 8px}
+.eps-no-finding{font-size:.65rem;font-weight:600;background:var(--redLt);color:var(--red);border:1px solid var(--redBdr);border-radius:20px;padding:2px 8px}
+.eps-svc-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+#eps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.nbtn-toggle{background:transparent;border:1px solid var(--border);font-weight:600}
+.nbtn-toggle.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.t-free{background:var(--grnLt);color:var(--grn);border:1px solid var(--grnBdr)}
+.t-dup{background:var(--redLt);color:var(--red);border:1px solid var(--redBdr)}
+.t-mod{background:var(--purLt);color:var(--pur);border:1px solid var(--purBdr)}
+.t-sbir{background:var(--gldLt);color:var(--gld);border:1px solid var(--gldBdr)}
+.fc-arr{font-size:.65rem;color:var(--text3);flex-shrink:0;margin-top:6px;transition:transform .2s}
+.fc.open .fc-arr{transform:rotate(180deg)}
+
+/* Body */
+.fc-body{display:none;border-top:1px solid var(--border)}
+.fc.open .fc-body{display:block}
+.bsec{padding:13px 16px;border-bottom:1px solid var(--border)}
+.bsec:last-child{border-bottom:none}
+.bsec-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.bsec-label{font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.09em;color:var(--text3)}
+.bsec-links{display:flex;gap:6px;flex-wrap:wrap}
+
+/* PE table */
+.pe-tbl{width:100%;border-collapse:collapse;font-size:.77rem}
+.pe-tbl th{text-align:left;padding:5px 9px;background:var(--bg3);border-bottom:2px solid var(--border);font-size:.61rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--text3)}
+.pe-tbl td{padding:8px 9px;border-bottom:1px solid var(--border);vertical-align:top}
+.pe-tbl tr:last-child td{border-bottom:none}
+.pe-tbl tr:hover td{background:#FAFAF8}
+.pe-id-cell{font-family:'IBM Plex Mono',monospace;font-size:.66rem;color:var(--text3)}
+.pe-link{color:var(--navy);font-weight:500;text-decoration:none;display:flex;align-items:center;gap:4px}
+.pe-link:hover{color:var(--steelLt);text-decoration:underline;text-underline-offset:2px}
+.pe-link .ext{font-size:.6rem;opacity:.5}
+.pe-dollars{font-family:'IBM Plex Mono',monospace;font-size:.72rem;font-weight:500;color:var(--navy);white-space:nowrap}
+.delta{font-size:.63rem;margin-top:1px}
+.up{color:var(--grn)}.dn{color:var(--red)}.fl{color:var(--text3)}
+.svc-chip{display:inline-block;font-size:.59rem;font-weight:700;padding:2px 6px;border-radius:3px;text-transform:uppercase;cursor:pointer}
+
+/* DLA gap brief */
+.gap-brief{background:var(--redLt);border:1px solid var(--redBdr);border-radius:7px;padding:10px 13px;margin-bottom:10px}
+.gap-brief-label{font-size:.61rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--red);margin-bottom:4px}
+.gap-brief-text{font-size:.8rem;color:#7B241C;line-height:1.55}
+
+/* Finding text */
+.finding-text{font-size:.82rem;color:var(--text2);line-height:1.65;margin-bottom:10px}
+
+/* Action boxes */
+.abox{padding:10px 13px;border-radius:7px;font-size:.79rem;line-height:1.6;margin-top:8px;position:relative}
+.abox-free{background:var(--grnLt);border:1px solid var(--grnBdr);color:#0D4D28}
+.abox-dup{background:var(--redLt);border:1px solid var(--redBdr);color:#7B241C}
+.abox-mod{background:var(--purLt);border:1px solid var(--purBdr);color:var(--pur)}
+.abox-sbir{background:var(--gldLt);border:1px solid var(--gldBdr);color:var(--gld)}
+.abox-label{font-weight:700;margin-right:4px}
+.abox-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.abox-link{display:inline-flex;align-items:center;gap:4px;font-size:.68rem;font-weight:500;text-decoration:none;border-radius:4px;padding:2px 8px;border:1px solid;transition:opacity .12s}
+.abox-link:hover{opacity:.75}
+.abox-free .abox-link{color:var(--grn);border-color:var(--grnBdr);background:rgba(255,255,255,.5)}
+.abox-dup .abox-link{color:var(--red);border-color:var(--redBdr);background:rgba(255,255,255,.5)}
+.abox-mod .abox-link{color:var(--pur);border-color:var(--purBdr);background:rgba(255,255,255,.5)}
+.abox-sbir .abox-link{color:var(--gld);border-color:var(--gldBdr);background:rgba(255,255,255,.5)}
+
+/* EPS ref row */
+.eps-refs{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.eps-ref{display:inline-flex;align-items:center;gap:5px;font-size:.69rem;font-weight:500;color:var(--steelLt);text-decoration:none;background:var(--nvyLt);border:1px solid var(--nvyBdr);border-radius:5px;padding:3px 9px;cursor:pointer;transition:background .1s}
+.eps-ref:hover{background:#B5D4F0}
+
+/* ══ NEXT SECTION ══ */
+.next-hdr{font-family:'Libre Baskerville',serif;font-size:1rem;color:var(--navy);margin:28px 0 14px}
+.next-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:11px}
+.next-card{background:var(--navy2);border:1px solid rgba(255,255,255,.08);border-radius:9px;padding:14px 16px}
+.nc-svc{font-size:.61rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--amberLt);margin-bottom:4px}
+.nc-total{font-size:1.2rem;font-weight:700;font-family:'Libre Baskerville',serif;color:#fff}
+.nc-desc{font-size:.71rem;color:rgba(255,255,255,.48);margin-top:4px;line-height:1.45}
+.nc-link{display:inline-flex;align-items:center;gap:4px;margin-top:9px;font-size:.67rem;color:rgba(255,255,255,.4);text-decoration:none;border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:2px 7px;transition:background .1s}
+.nc-link:hover{background:rgba(255,255,255,.08);color:rgba(255,255,255,.7)}
+
+/* ══ SIDE PANEL (EPS / PE detail) ══ */
+.side-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:400;backdrop-filter:blur(2px)}
+.side-overlay.open{display:block}
+.side-panel{position:fixed;right:0;top:0;bottom:0;width:min(480px,95vw);background:var(--bg2);z-index:401;overflow-y:auto;box-shadow:-6px 0 30px rgba(0,0,0,.2);transform:translateX(100%);transition:transform .25s ease}
+.side-overlay.open .side-panel{transform:translateX(0)}
+.sp-top{background:var(--navy);padding:18px 20px 16px;position:sticky;top:0;z-index:10}
+.sp-close{float:right;background:none;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.6);font-size:.72rem;padding:4px 10px;border-radius:4px;cursor:pointer;font-family:inherit;transition:background .1s}
+.sp-close:hover{background:rgba(255,255,255,.1)}
+.sp-type{font-size:.61rem;font-weight:600;text-transform:uppercase;letter-spacing:.09em;color:var(--amberLt);margin-bottom:5px}
+.sp-title{font-family:'Libre Baskerville',serif;font-size:1.05rem;font-weight:700;color:#fff;line-height:1.25}
+.sp-sub{font-size:.76rem;color:rgba(255,255,255,.5);margin-top:4px}
+.sp-body{padding:18px 20px}
+.sp-sec{margin-bottom:18px}
+.sp-sec-label{font-size:.61rem;font-weight:600;text-transform:uppercase;letter-spacing:.09em;color:var(--text3);margin-bottom:8px}
+.sp-text{font-size:.82rem;color:var(--text2);line-height:1.65}
+.sp-link-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.sp-badge-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.sp-badge{font-size:.72rem;padding:3px 10px;border-radius:5px;background:var(--bg3);border:1px solid var(--border);color:var(--text2)}
+.sp-stat-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.sp-stat{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:9px 12px;text-align:center}
+.sp-stat .n{font-family:'Libre Baskerville',serif;font-size:1.3rem;font-weight:700;color:var(--navy)}
+.sp-stat .l{font-size:.63rem;color:var(--text3);margin-top:2px}
+.finding-back{margin-top:14px}
+.finding-back-btn{font-size:.76rem;color:var(--steelLt);cursor:pointer;background:none;border:none;font-family:inherit;padding:0;display:flex;align-items:center;gap:4px}
+.finding-back-btn:hover{color:var(--navy)}
+
+@media(max-width:680px){
+  .hero{padding:24px 16px 20px}.hero h1{font-size:1.3rem}
+  .body{padding:16px 14px 48px}
+  .stats{grid-template-columns:1fr 1fr}
+  .side-panel{width:100%}
+  .tnav{padding:0 12px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ TOP NAV ══ -->
+<nav class="tnav">
+  <div class="tnav-logo" style="display:flex;align-items:center;gap:10px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="34" height="34" style="flex-shrink:0" role="img" aria-label="Defense Logistics Agency">
+  <defs>
+    <path id="arc-top" d="M 20,100 A 80,80 0 0,1 180,100"/>
+    <path id="arc-bot" d="M 30,115 A 72,72 0 0,0 170,115"/>
+    <clipPath id="circ-clip"><circle cx="100" cy="100" r="96"/></clipPath>
+  </defs>
+  <!-- Outer navy ring -->
+  <circle cx="100" cy="100" r="99" fill="#0B2048"/>
+  <!-- Gold ring -->
+  <circle cx="100" cy="100" r="94" fill="#C8952A"/>
+  <!-- Navy ring -->
+  <circle cx="100" cy="100" r="86" fill="#0B2048"/>
+  <!-- White field -->
+  <circle cx="100" cy="100" r="78" fill="#F5F5F0"/>
+
+  <!-- Eagle body (simplified but proportional) -->
+  <!-- Tail feathers -->
+  <path d="M100,155 L88,168 L100,163 L112,168Z" fill="#4A4A3A"/>
+  <!-- Main body -->
+  <ellipse cx="100" cy="125" rx="22" ry="28" fill="#4A4A3A"/>
+  <!-- White breast -->
+  <ellipse cx="100" cy="128" rx="14" ry="20" fill="#E8E8E0"/>
+  <!-- Shield on breast -->
+  <path d="M100,112 L112,117 L112,132 Q100,138 88,132 L88,117Z" fill="#8B1A1A"/>
+  <rect x="96" y="112" width="8" height="26" rx="1" fill="#1A3F72"/>
+  <line x1="88" y1="122" x2="112" y2="122" stroke="#F5F5F0" stroke-width="1.5"/>
+  <line x1="100" y1="112" x2="100" y2="138" stroke="#F5F5F0" stroke-width="1.2"/>
+  <!-- Left wing -->
+  <path d="M78,118 Q55,105 35,112 Q48,120 70,124 Q74,122 78,118Z" fill="#4A4A3A"/>
+  <path d="M78,118 Q58,108 40,116" stroke="#6A6A5A" stroke-width="1" fill="none"/>
+  <path d="M75,121 Q57,112 42,119" stroke="#6A6A5A" stroke-width="0.8" fill="none"/>
+  <!-- Right wing -->
+  <path d="M122,118 Q145,105 165,112 Q152,120 130,124 Q126,122 122,118Z" fill="#4A4A3A"/>
+  <path d="M122,118 Q142,108 160,116" stroke="#6A6A5A" stroke-width="1" fill="none"/>
+  <path d="M125,121 Q143,112 158,119" stroke="#6A6A5A" stroke-width="0.8" fill="none"/>
+  <!-- Neck -->
+  <ellipse cx="100" cy="104" rx="10" ry="12" fill="#E8E8E0"/>
+  <!-- Head -->
+  <circle cx="100" cy="92" r="14" fill="#E8E8E0"/>
+  <!-- Beak -->
+  <path d="M108,91 L118,96 L108,100 Z" fill="#C8952A"/>
+  <!-- Eye -->
+  <circle cx="105" cy="89" r="3" fill="#0B2048"/>
+  <circle cx="106" cy="88" r="1" fill="#F5F5F0"/>
+  <!-- Talons left — olive branch -->
+  <path d="M84,148 Q76,155 68,162" stroke="#2A6B2A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M80,151 Q72,156 66,160" stroke="#2A6B2A" stroke-width="1.5" fill="none"/>
+  <circle cx="68" cy="162" r="3" fill="#2A6B2A"/>
+  <circle cx="73" cy="157" r="2.5" fill="#2A6B2A"/>
+  <circle cx="78" cy="153" r="2" fill="#2A6B2A"/>
+  <!-- Talons right — arrows -->
+  <path d="M116,148 Q124,155 132,162" stroke="#4A4A3A" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M119,151 Q127,157 134,161" stroke="#4A4A3A" stroke-width="1.5" fill="none"/>
+  <polygon points="132,158 136,164 128,164" fill="#4A4A3A"/>
+  <polygon points="133,155 137,161 129,161" fill="#C8952A"/>
+
+  <!-- Stars (top arc) -->
+  <text font-family="serif" font-size="7" fill="#C8952A" letter-spacing="1">
+    <textPath href="#arc-top" startOffset="3%">★  DEFENSE  LOGISTICS  AGENCY  ★</textPath>
+  </text>
+  <!-- Bottom text -->
+  <text font-family="serif" font-size="6.5" fill="#C8952A">
+    <textPath href="#arc-bot" startOffset="18%">FORT BELVOIR · VIRGINIA</textPath>
+  </text>
+
+  <!-- Inner gold ring separator -->
+  <circle cx="100" cy="100" r="78" fill="none" stroke="#C8952A" stroke-width="1.5"/>
+  <circle cx="100" cy="100" r="86" fill="none" stroke="#C8952A" stroke-width="0.5" opacity="0.4"/>
+</svg><span>DLA EPS <span style="opacity:.6">↔</span> <em>DoD R&D</em></span></div>
+  <div class="tnav-div"></div>
+  <div class="tnav-crumb" id="crumb">
+    <span class="cur">FY2026 Cross-Reference · Army + Navy + SOCOM</span>
+  </div>
+  <button class="nbtn" id="home-btn" onclick="goHome()" style="display:none" title="Back to all findings">⌂ Home</button>
+  <button class="nbtn nbtn-toggle" id="eps-view-btn" onclick="switchView('eps')" title="Browse all 16 EPS gaps">☰ EPS Index</button>
+  <a href="https://comptroller.war.gov/Portals/45/Documents/defbudget/FY2026/FY2026_r1.pdf" target="_blank" class="nbtn">↗ R-1 Exhibit</a>
+</nav>
+
+<!-- ══ SIDE PANEL OVERLAY ══ -->
+<div class="side-overlay" id="overlay" onclick="closeSide(event)">
+  <div class="side-panel" id="side-panel">
+    <div class="sp-top">
+      <button class="sp-close" onclick="closeSideBtn()">✕ Close</button>
+      <div class="sp-type" id="sp-type"></div>
+      <div class="sp-title" id="sp-title"></div>
+      <div class="sp-sub" id="sp-sub"></div>
+    </div>
+    <div class="sp-body" id="sp-body"></div>
+  </div>
+</div>
+
+<!-- ══ MAIN VIEW ══ -->
+<div id="view-main" class="view active">
+<div class="hero">
+  <h1>Where Service R&D Funds<br><em>DLA's Unfunded Gaps</em></h1>
+  <p>FY2026 DoD R-1 program elements cross-referenced against DLA Enterprise Problem Statement gaps. Every element is clickable: EPS pills open gap detail, PE numbers open justification books, tags filter findings, action boxes link to contacts and source documents.</p>
+</div>
+
+<div class="body">
+
+<!-- SOURCE PANEL -->
+<div class="srcpanel" id="srcpanel">
+  <div class="srcpanel-hdr" onclick="toggleSrcPanel()">
+    <div class="srcpanel-hdr-left">
+      <span style="font-size:.9rem">📂</span>
+      <span class="srcpanel-label">Primary Sources — FY2026 Budget Documents</span>
+    </div>
+    <span class="srcpanel-toggle" id="srcpanel-toggle">▼</span>
+  </div>
+  <div class="srcpanel-body" id="srcpanel-body"></div>
+</div>
+
+<!-- STATS -->
+<div class="stats" id="stats-row"></div>
+
+<!-- FILTERS -->
+<div class="filters">
+  <span class="fl">Type:</span>
+  <div class="ftabs" id="type-tabs"></div>
+  <span class="fl" style="margin-left:8px">Service:</span>
+  <div class="ftabs" id="svc-tabs"></div>
+</div>
+
+<!-- LEGEND -->
+<div class="legend" id="legend-row"></div>
+
+<!-- FINDINGS -->
+<div class="findings" id="findings"></div>
+
+<!-- NEXT -->
+<div class="next-hdr">Classified Programs — Analysis Requires Cleared Environment</div>
+<div class="next-grid" id="next-grid"></div>
+
+</div><!-- /body -->
+</div><!-- /view-main -->
+
+<!-- ══ EPS INDEX VIEW ══ -->
+<div id="view-eps" class="view" style="display:none">
+  <div class="hero" style="padding-bottom:16px">
+    <h1>Enterprise Problem Statements<br><em>All 16 EPS Gaps</em></h1>
+    <p style="font-size:.85rem;color:var(--text2);margin-top:6px">FY2025 DLA Gap Analysis · 50+ stakeholder interviews · Click any card to see service R&D overlap and actions</p>
+  </div>
+  <div id="eps-grid" style="padding:0 16px 32px"></div>
+</div>
+<script>
+// ══════════════════════════════════════════════════════════
+//  DATA
+// ══════════════════════════════════════════════════════════
+
+var SOURCES = [
+  {key:"R1",  badge:"R-1",     color:"#0B1929", title:"FY2026 DoD Master R-1 Exhibit",         desc:"All unclassified PEs, all services. FY2024 actuals → FY2026 request. June 2025.",                  url:"https://comptroller.war.gov/Portals/45/Documents/defbudget/FY2026/FY2026_r1.pdf"},
+  {key:"SOCOM",badge:"SOCOM", color:"#5C2800", title:"USSOCOM RDT&E Justification Book",        desc:"Vol.5 — all SOCOM PEs with R-2 narratives. Warrior Systems, SOF Tech Dev, Maritime, Aviation.",   url:"https://comptroller.war.gov/Portals/45/Documents/defbudget/FY2026/budget_justification/pdfs/03_RDT_and_E/RDTE_SOCOM_PB_2026.pdf"},
+  {key:"DLA",  badge:"DLA",    color:"#1C4E7A", title:"DLA FY2026 RDT&E Justification Book",    desc:"DLA's own portfolio: SUBNET, Casting, AM, SBIR, Strategic Materials. Baseline for gap analysis.",   url:"https://comptroller.war.gov/Portals/45/Documents/defbudget/FY2026/budget_justification/pdfs/03_RDT_and_E/RDTE_DLA_PB_2026.pdf"},
+  {key:"ARMY1",badge:"ARMY BA1-3",color:"#1A5218",title:"Army RDT&E Vol.1 — BA1-3",            desc:"Basic Research, Applied Research, Advanced Tech Dev. Medical Tech, Materials, AI/ML, Training.",    url:"https://www.asafm.army.mil/Portals/72/Documents/BudgetMaterial/2026/Discretionary%20Budget/rdte/RDTE%20-%20Vol%201%20-%20Budget%20Activities%201-3.pdf"},
+  {key:"ARMY4",badge:"ARMY BA4", color:"#1A5218",title:"Army RDT&E Vol.2 — BA4A",               desc:"Advanced Component Dev & Prototypes. Robotics, STE, Logistics Equipment, Biotech Dem/Val.",         url:"https://www.asafm.army.mil/Portals/72/Documents/BudgetMaterial/2026/Discretionary%20Budget/rdte/RDTE%20-%20Vol%202%20-%20Budget%20Activity%204A.pdf"},
+  {key:"NAVY13",badge:"NAVY BA1-3",color:"#0B2F60",title:"Navy RDT&E — BA1-3 (ONR)",            desc:"ONR-primary. Basic Research through Advanced Technology Development.",                               url:"https://www.secnav.navy.mil/fmc/fmb/Documents/26pres/RDTEN_BA1-3_Book.pdf"},
+  {key:"NAVY48",badge:"NAVY BA4-8",color:"#0B2F60",title:"Navy RDT&E — BA4-8 (NAVSEA/NAVAIR/NAVWAR)",desc:"Advanced Dev through Operational Systems. CANES, C4I, IT Dev, TDP programs.",                url:"https://www.secnav.navy.mil/fmc/fmb/Documents/26pres/RDTEN_BA4-8_Book.pdf"},
+  {key:"AF1",  badge:"AF BA1-3",color:"#2C3E6B",title:"Air Force FY2026 RDT&E Book Vol.1",desc:"BA1-3: Sustainment S&T, ManTech, Deployment/Distribution R&D.",url:"https://www.saffm.hq.af.mil/Portals/84/documents/FY26/FY26%20Air%20Force%20Research%20and%20Development%20Test%20and%20Evaluation%20Vol%20I.pdf"},
+  {key:"AF2",  badge:"AF BA4-5",color:"#2C3E6B",title:"Air Force FY2026 RDT&E Book Vol.2",desc:"BA4-5: RSM, Operational Energy, ABMS, JTMS, PNT Resiliency.",url:"https://www.saffm.hq.af.mil/Portals/84/documents/FY26/FY26%20Air%20Force%20Research%20and%20Development%20Test%20and%20Evaluation%20Vol%20I.pdf"},
+  {key:"DHP",  badge:"DHP",     color:"#4A0E8F",title:"Defense Health Program FY2026 RDT&E",desc:"$973M DHP RDT&E: pharma supply chain R&D, medical products, Health IT. Closes EPS 15.",url:"https://comptroller.war.gov/Portals/45/Documents/defbudget/FY2026/budget_justification/pdfs/09_Defense_Health_Program/00-DHP_Vols_I_and_II_PB26.pdf"},
+  {key:"SF",   badge:"SPACE FORCE",color:"#0A2342",title:"Space Force FY2026 RDT&E Book",desc:"PNT Resiliency, space domain awareness, communications.",url:"https://www.saffm.hq.af.mil/Portals/84/documents/FY26/FY26%20Space%20Force%20Research%20and%20Development%20Test%20and%20Evaluation.pdf"},
+  {key:"DARPA",badge:"DARPA",   color:"#1A1A2E",title:"DARPA FY2026 RDT&E Justification Book",desc:"$4.9B DARPA research. Logistics AI, materials, autonomous systems.",url:"https://comptroller.war.gov/Portals/45/Documents/defbudget/FY2026/budget_justification/pdfs/03_RDT_and_E/RDTE_DARPA_PB_2026.pdf"},
+  {key:"MC",   badge:"USMC",    color:"#8B1A1A",title:"Navy/USMC FY2026 RDT&E Justification Books",desc:"USMC PEs embedded in Navy RDT&E books: ATD, Combat Services Support, Comms Systems.",url:"https://www.secnav.navy.mil/fmc/fmb/Documents/26pres/RDTEN_BA4-8_Book.pdf"},
+  {key:"SBIR", badge:"SBIR",   color:"#7A5E00", title:"DLA FY26 SBIR BAA Release 2",             desc:"All 11 DLA SBIR/STTR topics (NV001–NV010). Collider Day release.",                                url:"https://www.dla.mil/Working-With-DLA/Small-Business/SBIR-STTR/"},
+];
+
+var EPS = {
+  1:  {n:1,  name:"Supply & Demand Planning",       desc:"DLA's ability to meet evolving warfighter demands is at risk due to insufficient forecasting and synchronization of supply and demand.", dark:"Demand signal synthesis across MSCs and contested logistics forecasting have zero dedicated R&D.", sps:["1.1 Demand Data","1.2 Supply Data","1.3 Inventory & Asset Visibility","1.4 Data Synthesis"]},
+  2:  {n:2,  name:"Vendor Risk & Obsolescence",     desc:"DLA faces a reduced ability to sustain readiness of critical systems due to recurring obsolescence and reactive vendor management.",        dark:"Sub-tier supplier visibility and domestic rare earth sourcing have zero dedicated R&D.", sps:["2.1 Vendor Source Dependency","2.2 Raw Materials Access","2.3 Advanced Mfg Capabilities","2.4 Substitution & Qualification Barriers","2.5 Manufacturing Workforce"]},
+  4:  {n:4,  name:"Enterprise IT Planning",          desc:"Redundant and uncoordinated IT acquisitions waste resources due to a lack of enterprise-wide coordination for interoperability.",         dark:"No MSC owner. IT demand visibility platform unfunded. Sustainment planning absent from project lifecycle.", sps:["4.1 IT Demand Visibility","4.2 IT Software Visibility","4.3 Approval Workflows","4.4 Sustainment Planning","4.5 Capability Implementation"]},
+  5:  {n:5,  name:"Turnover & Upskilling",           desc:"DLA's rapid workforce turnover erodes institutional knowledge, widens talent gaps, and strains training resources.",                      dark:"No R&D in workforce training methodology. Knowledge silos in casting, energy QA, and procurement.", sps:["5.1 Training Methods","5.2 Knowledge Silos","5.3 Deprioritized Upskilling","5.4 Material Relevance","5.5 Enterprise Training","5.6 Career Paths"]},
+  8:  {n:8,  name:"Manual Enterprise Support Tasks",
+    desc:"Enterprise support activities remain slow and resource-intensive due to legacy, labor-intensive business processes that hinder scale and responsiveness.",
+    dark:"No R&D investment in enterprise process automation for HR, IT, finance, or industrial maintenance center workflows. Manual approval chains for enterprise services have no R&D project addressing them.",
+    sps:["8.1 Service Requests","8.2 Approval Chains","8.3 Industrial Maintenance Centers"]},
+  9:  {n:9,  name:"Contracting Workflow Visibility",
+    desc:"Procurement timelines fail to meet mission urgency because DLA lacks end-to-end visibility into the drivers of acquisition delays.",
+    dark:"No dedicated R&D for contracting workflow transparency tools. End-to-end visibility from requirements definition to project closeout is entirely manual. Digital data capture across the contracting lifecycle is unfunded.",
+    sps:["9.1 Manual Acquisition Processes","9.2 End-to-End Visibility","9.3 Data Sharing"]},
+  10: {n:10, name:"Critical Material Reclamation",   desc:"DLA loses potential revenue and supply chain resilience by failing to recover strategic materials from end-of-life assets.",               dark:"$29B+ excess property managed annually. 0 SBIR topics. 2 active projects total.", sps:["10.1 Authority & Resources","10.2 Front-Line Reclamation Activities","10.3 Material Data"]},
+  12: {n:12, name:"Asset Visibility",                desc:"DLA loses resources and faces slower decision-making because it lacks situational awareness of asset movement through the DoW supply chain.",dark:"In-transit tracking gaps. Cybersecurity risks to tracking data. Cargo theft & tampering.", sps:["12.1 Nodal Visibility","12.2 Cybersecurity Risks","12.3 Theft & Tampering","12.4 Incoming Materiel Visibility"]},
+  13: {n:13, name:"DoW Interoperability",
+    desc:"Service and vendor operational data are often incomplete, non-standardized, or delayed, limiting DLA\'s ability to make timely and informed logistics decisions across the Distribution and Warehouse supply chain.",
+    dark:"DLA has no real-time data interoperability with Service inventory systems. Theater logistics requirements data is reactive not proactive. Data synthesis capability to process operational data at scale is unfunded.",
+    sps:["13.1 Operational Data","13.2 Inventory & Asset Visibility","13.3 Data Synthesis"]},
+  14: {n:14, name:"R&D Transition Partner",
+    desc:"Transition ownership and funding are not embedded in initial R&D planning, resulting in fragmented handoffs between developers and operational units, duplicated solutions, and gaps in long-term ownership.",
+    dark:"Transition planning is not required at R&D project initiation. Key sustainment stakeholders (ACE, J62) are not identified early. Phase-gate decisions on transitions are pushed to the final months of a project. This EPS is the meta-problem behind every finding in this cross-reference tool.",
+    sps:["14.1 Transition Planning","14.2 Use Case Identification","14.3 Stakeholder Engagement","14.4 Phase-Gate Decisions"]},
+  15: {n:15, name:"Quality Assurance",               desc:"DLA faces recurring challenges to maintain operational effectiveness across medical, subsistence, and bulk fuel supply chains.",            dark:"Medical/pharma sub-chain (~$9B annual) has zero dedicated SBIR topics and zero active R&D projects.", sps:["15.1 Supplier Data Integrity","15.2 Fragmented Data Systems","15.3 Resource Intensive Processes","15.4 Materiel Degradation","15.5 Harmful Compound Alternatives"]},
+  3:  {n:3,  name:"Additive Manufacturing Scale-Up",       desc:"DLA lacks the capability to rapidly qualify and scale additive manufacturing for weapon system parts sustainment across the industrial base.",              dark:"No SBIR topics directly addressing additive manufacturing qualification pipeline. AM programs scattered across MSCs with no enterprise coordination.",  sps:["3.1 Part Qualification","3.2 AM Industrial Base","3.3 Quality Standards","3.4 Workforce"]},
+  6:  {n:6,  name:"Fuel Supply Reliability",                  desc:"DLA Energy faces supply chain disruptions and quality assurance challenges across bulk fuel procurement and distribution.",                              dark:"No dedicated R&D addressing alternative fuel qualification or fuel supply chain resilience. DLA Energy QA standards are driven by Service specs DLA has no role developing.", sps:["6.1 Supply Disruption","6.2 Quality Assurance","6.3 Alternative Fuels","6.4 Storage"]},
+  7:  {n:7,  name:"Weapon System Parts Availability",         desc:"DLA cannot reliably meet warfighter demand for weapon system parts due to supplier fragility, long lead times, and obsolescence.",                     dark:"Depot interface coordination with AFSC and other depot-level maintainers has no dedicated R&D investment.", sps:["7.1 Supplier Fragility","7.2 Lead Times","7.3 Obsolescence","7.4 TDP Gaps"]},
+  11: {n:11, name:"Depot Interface",                          desc:"DLA's coordination with organic depot maintenance activities is ad hoc, creating inefficiencies in parts ordering, TDP access, and workload planning.", dark:"No R&D investment in DLA-depot interface automation or data sharing. WSRP performers operate in isolation from depot TDP repositories.", sps:["11.1 TDP Access","11.2 Workload Visibility","11.3 Parts Pre-positioning","11.4 Data Standards"]},
+  16: {n:16, name:"Manual Warehouse Tasks",           desc:"Warehouse efficiency and workforce retention are constrained by the persistent reliance on manual, low-value tasks that limit scalability.", dark:"1 active project (RFID inventory). 0 SBIR topics addressing warehouse automation.", sps:["16.1 Throughput & Efficiency","16.2 High Risk Materiel Handling","16.3 Inventory Optimization","16.4 Costs"]},
+};
+
+
+var PE_INFO = {
+  "0604017A":{
+    name:"Robotics Development",
+    svc:"army", ba:"6.4", fy26:35.1, fy25:13.0,
+    book:"ARMY4", page:"R-1 Line 75",
+    r1line:"Line 75, Army Appropriation 2040A, Budget Activity 04",
+    r1source:"comptroller.war.gov/Portals/45/Documents/defbudget/FY2026/FY2026_r1.pdf",
+    r2desc:"Matures emergent commercial and government technologies for transition into Army Programs of Record. FY2026 focus areas: (1) Autonomy Formation — accelerating fielded robotic formations to offload risk from soldiers in Armored/Infantry units; (2) Emerging Robotics Systems — AI/ML algorithm integration and software validation via hardware-in-the-loop testing; (3) Advanced Ground Robotics Software — cloud infrastructure for standardized autonomy software, reducing operator workload. Supports Army Transformation Initiative consolidating robotics portfolio.",
+    r2source:"HigherGov.com (sourced from Army FY2026 RDT&E BA4A Justification Book, asafm.army.mil); Defense One FY26 budget analysis, July 2025: 'Army is looking to pour $35 million for robotics development'",
+    history:"FY22: $78.3M → FY23: $27.4M → FY24: $2.9M → FY25: $13.0M → FY26: $35.1M (+169%)",
+    dla_relevance:"EPS 16 (Manual Warehouse Tasks): autonomous material handling, inventory transport, loading/unloading. Army needs realistic warehouse T&E sites — DLA's 26 distribution centers are ideal. A T&E MOU with DEVCOM costs nothing."
+  },
+  "1160431BB":{
+    name:"Warrior Systems",
+    svc:"socom", ba:"6.7", fy26:330.1, fy25:280.6,
+    book:"SOCOM", page:"Vol.5 p.139",
+    r1line:"Line 292, Appropriation 0400D (Defense-Wide), Budget Activity 07",
+    r1source:"comptroller.war.gov/Portals/45/Documents/defbudget/FY2026/budget_justification/pdfs/03_RDT_and_E/RDTE_SOCOM_PB_2026.pdf",
+    r2desc:"Funds procurement, development, and modification of equipment for SOF operators: individual weapons, night vision, personal protective equipment, medical equipment for forward-deployed personnel, and survivability technologies. Medical component covers pharmaceutical supply in contested/austere environments and combat casualty care. FY2026 request: $279.6M discretionary + $50.4M reconciliation = $330.1M total.",
+    r2source:"USSOCOM FY2026 RDT&E Justification Book Vol.5, p.139 (comptroller.war.gov). Dollar figures verified against R-1 Exhibit Line 292.",
+    history:"FY24 actuals: $335.4M → FY25 enacted: $280.6M → FY26 disc: $279.6M + $50.4M recon",
+    dla_relevance:"EPS 15 medical/pharma gap: SOCOM funds medical supply logistics for contested environments. Technology that clears SOCOM's operational bar exceeds DLA's peacetime QA requirements — immediately transition-ready."
+  },
+  "1160402BB":{
+    name:"SOF Advanced Technology Development",
+    svc:"socom", ba:"6.3", fy26:152.3, fy25:193.8,
+    book:"SOCOM", page:"Vol.5 p.7",
+    r1line:"Line 80, Appropriation 0400D (Defense-Wide), Budget Activity 03",
+    r1source:"comptroller.war.gov/Portals/45/Documents/defbudget/FY2026/budget_justification/pdfs/03_RDT_and_E/RDTE_SOCOM_PB_2026.pdf",
+    r2desc:"Advanced technology development for SOF missions across air, ground, maritime, and information domains. Includes contested logistics, asset tracking in degraded/denied environments, anti-tamper technologies, and supply chain continuity for forward-deployed forces. Matures technologies from TRL 3-5 toward TRL 6-7.",
+    r2source:"USSOCOM FY2026 RDT&E Justification Book Vol.5, p.7 (comptroller.war.gov). Dollar figures from R-1 Line 80.",
+    history:"FY24 actuals: $159.7M → FY25 enacted: $193.8M → FY26: $152.3M (-21%)",
+    dla_relevance:"EPS 12 (Asset Visibility): contested-environment supply chain tracking solves harder version of DLA in-transit visibility problems."
+  },
+  "1160401BB":{
+    name:"SOF Technology Development",
+    svc:"socom", ba:"6.2", fy26:50.0, fy25:58.3,
+    book:"SOCOM", page:"Vol.5 p.1",
+    r1line:"Line 32, Appropriation 0400D (Defense-Wide), Budget Activity 02",
+    r1source:"comptroller.war.gov/Portals/45/Documents/defbudget/FY2026/budget_justification/pdfs/03_RDT_and_E/RDTE_SOCOM_PB_2026.pdf",
+    r2desc:"Applied research across SOF mission areas. Funds basic science investigations into medical countermeasures, pharmaceutical logistics for austere environments, and materials science for SOF equipment.",
+    r2source:"USSOCOM FY2026 RDT&E Justification Book Vol.5, p.1. Dollar figures from R-1 Line 32.",
+    history:"FY24 actuals: $62.8M → FY25 enacted: $58.3M → FY26: $50.0M (-14%)",
+    dla_relevance:"EPS 15 medical/pharma supply chain and EPS 10 critical materials."
+  },
+  "0602787A":{
+    name:"Medical Technology",
+    svc:"army", ba:"6.2", fy26:143.3, fy25:68.5,
+    book:"ARMY1", page:"R-1 Line 31",
+    r1line:"Line 31, Army Appropriation 2040A, Budget Activity 02",
+    r1source:"comptroller.war.gov/Portals/45/Documents/defbudget/FY2026/FY2026_r1.pdf",
+    r2desc:"Applied medical research across six portfolios: Combat Casualty Care (hemorrhage control, trauma surgery, TBI/burn treatment); Military Operational Medicine (performance optimization, environmental medicine); Military-Relevant Infectious Diseases; Clinical and Rehabilitative Medicine; and Systems Biology. FY2026 +109% increase vs FY25 reflects consolidation of Army medical research programs and transfer of MRDC civilian FTEs. Research performed at Army labs, universities, and via extramural grants (USAMRDC, Walter Reed, WRAIR).",
+    r2source:"FY2026 DoD R-1 Exhibit, Army section Line 31 (comptroller.war.gov). Defense Health Program FY2026 justification confirms MRDC transfer driving FY26 increase.",
+    history:"FY24 actuals: $139.5M → FY25 enacted: $68.5M → FY26: $143.3M (+109%)",
+    dla_relevance:"EPS 15 medical/pharma gap: Army funds $143M medical applied research with NO DLA named as transition partner. DLA Troop Support manages ~$9B pharmaceutical/medical supply annually with zero dedicated R&D. Contact: USAMRDC (mrdc.amedd.army.mil)."
+  },
+  "0604386A":{
+    name:"Biotechnology for Materials — Dem/Val",
+    svc:"army", ba:"6.4", fy26:10.7, fy25:10.7, trl:"TRL 5-7",
+    book:"ARMY4", page:"R-1 Line 94",
+    r1line:"Line 94, Army Appropriation 2040A, Budget Activity 04",
+    r1source:"comptroller.war.gov/Portals/45/Documents/defbudget/FY2026/FY2026_r1.pdf",
+    r2desc:"Demonstration and Validation of biotechnology approaches for defense-critical materials. Covers rare earth element bio-extraction, critical mineral separation from secondary sources, and bio-based materials synthesis. TRL 5-7 — most transition-ready PE in the Army Biotechnology for Materials pipeline. Completing Dem/Val prior to potential Program of Record transition. Performed at Army Research Laboratory and partners.",
+    r2source:"FY2026 DoD R-1 Exhibit Line 94 (comptroller.war.gov); FY25 budget detail confirms program continuity. Army Biotechnology for Materials pipeline: 0602386A (Applied, TRL 2-4) → 0603386A (Advanced, TRL 3-5) → 0604386A (Dem/Val, TRL 5-7).",
+    history:"FY25 enacted: $10.7M → FY26: $10.7M (flat)",
+    dla_relevance:"EPS 10 (Critical Material Reclamation): This PE is completing Dem/Val of rare earth/critical material separation techniques DLA Disposition needs for $29B+ annual excess property stream. DLA should formally request transition partner status NOW — PE needs an operational destination before it closes."
+  },
+  "0603386A":{
+    name:"Biotechnology for Materials — Advanced Research",
+    svc:"army", ba:"6.3", fy26:24.7, fy25:36.4, trl:"TRL 3-5",
+    book:"ARMY1", page:"R-1 Line 49",
+    r1line:"Line 49, Army Appropriation 2040A, Budget Activity 03",
+    r1source:"comptroller.war.gov/Portals/45/Documents/defbudget/FY2026/FY2026_r1.pdf",
+    r2desc:"Advanced research into biotechnology applications for defense materials. Bio-based synthesis pathways for critical materials including rare earth elements, strategic metals, and advanced composites. Feeds into Dem/Val program (0604386A).",
+    r2source:"FY2026 DoD R-1 Exhibit Line 49 (comptroller.war.gov); FY25 HigherGov: '$36.4M budget request' confirms program existence.",
+    history:"FY25 enacted: $36.4M → FY26: $24.7M (-32%)",
+    dla_relevance:"EPS 10 and EPS 2 (Vendor Risk — raw materials). Check performer overlap with DLA SBIR NV002 (Rare Earth Separation) before Phase II award."
+  },
+  "0602386A":{
+    name:"Biotechnology for Materials — Applied Research",
+    svc:"army", ba:"6.2", fy26:8.2, fy25:11.8, trl:"TRL 2-4",
+    book:"ARMY1", page:"R-1 Line 28",
+    r1line:"Line 28, Army Appropriation 2040A, Budget Activity 02",
+    r1source:"comptroller.war.gov/Portals/45/Documents/defbudget/FY2026/FY2026_r1.pdf",
+    r2desc:"Basic applied research into biotechnology for defense materials. Feeds the advanced research and Dem/Val pipeline. Lowest TRL in the Army Biotechnology for Materials sequence.",
+    r2source:"FY2026 DoD R-1 Exhibit Line 28 (comptroller.war.gov); FY25 HigherGov: '$11.8M budget request'.",
+    history:"FY25 enacted: $11.8M → FY26: $8.2M (-30%)",
+    dla_relevance:"EPS 10 and EPS 2. Feeds 0603386A and 0604386A pipeline."
+  },
+  "0604121A":{
+    name:"Synthetic Training Environment Refinement & Prototyping",
+    svc:"army", ba:"6.4", fy26:240.9, fy25:115.1,
+    book:"ARMY4", page:"R-1 Line 90",
+    r1line:"Line 90, Army Appropriation 2040A, Budget Activity 04",
+    r1source:"comptroller.war.gov/Portals/45/Documents/defbudget/FY2026/FY2026_r1.pdf",
+    r2desc:"Army Synthetic Training Environment (STE): unified platform for collective, live, virtual, constructive training. FY2026 +109% increase funds: (1) One World Terrain — globally accurate simulation terrain; (2) Training Management System — automated training planning and scheduling; (3) AI-adaptive curriculum delivery; (4) Virtual gaming environments for tactical training. Managed by PEO STRI (Program Executive Office for Simulation, Training & Instrumentation), Orlando FL.",
+    r2source:"FY2026 DoD R-1 Exhibit Line 90 (comptroller.war.gov); Defense One budget analysis July 2025. PEO STRI website: peostri.army.mil.",
+    history:"FY25 enacted: $115.1M → FY26: $240.9M (+109%)",
+    dla_relevance:"EPS 5 (Turnover & Upskilling): AI-adaptive training infrastructure is structurally identical to DLA's workforce training gap. DLA J1 should engage PEO STRI (peostri.army.mil) about civilian logistics workforce applications."
+  },
+  "0603463A":{
+    name:"Network C3I Advanced Technology",
+    svc:"army", ba:"6.3", fy26:78.5, fy25:142.2,
+    book:"ARMY1", page:"R-1 Line 53",
+    r1line:"Line 53, Army Appropriation 2040A, Budget Activity 03",
+    r1source:"comptroller.war.gov/Portals/45/Documents/defbudget/FY2026/FY2026_r1.pdf",
+    r2desc:"Advanced technology development for Army-wide network Command, Control, Communications, and Intelligence. Includes enterprise data fabric development, Advana platform integration, AI/ML-enabled decision support, and interoperability standards across Army formations and with joint partners.",
+    r2source:"FY2026 DoD R-1 Exhibit Line 53 (comptroller.war.gov).",
+    history:"FY25 enacted: $142.2M → FY26: $78.5M (-45%)",
+    dla_relevance:"EPS 1 + EPS 4: Army is building the data fabric and AI/ML infrastructure that DLA SBIR NV004 is independently trying to develop. NV004 should be repositioned as a DLA integration layer on Army Advana — not a standalone platform."
+  },
+  "0602785A":{
+    name:"Manpower/Personnel/Training Technology",
+    svc:"army", ba:"6.2", fy26:17.2, fy25:19.8,
+    book:"ARMY1", page:"R-1 Line 30",
+    r1line:"Line 30, Army Appropriation 2040A, Budget Activity 02",
+    r1source:"comptroller.war.gov/Portals/45/Documents/defbudget/FY2026/FY2026_r1.pdf",
+    r2desc:"Applied research into workforce training methods, knowledge management systems, and human performance optimization for Army personnel. Covers training technology methodology, adaptive learning systems, and knowledge capture from experienced personnel.",
+    r2source:"FY2026 DoD R-1 Exhibit Line 30 (comptroller.war.gov).",
+    history:"FY25 enacted: $19.8M → FY26: $17.2M (-13%)",
+    dla_relevance:"EPS 5: Army funds training methodology research DLA hasn't touched. DLA could contribute $1-2M via MIPR to add a logistics/acquisition workforce-specific project within this PE."
+  },
+  "0603804A":{
+    name:"Logistics and Engineer Equipment — Advanced Dev",
+    svc:"army", ba:"6.3", fy26:15.4, fy25:20.0,
+    book:"ARMY1", page:"R-1 Line 72",
+    r1line:"Line 72, Army Appropriation 2040A, Budget Activity 03",
+    r1source:"comptroller.war.gov/Portals/45/Documents/defbudget/FY2026/FY2026_r1.pdf",
+    r2desc:"Advanced development of logistics and engineer equipment for Army units. Includes material handling equipment, logistics automation, and engineer systems. Technical data package development and repository access.",
+    r2source:"FY2026 DoD R-1 Exhibit Line 72 (comptroller.war.gov).",
+    history:"FY25 enacted: $20.0M → FY26: $15.4M (-23%)",
+    dla_relevance:"EPS 16 and EPS 12: logistics equipment development touches warehouse operations and asset tracking. WSRP SBIR performers could leverage Army logistics TDP repositories."
+  },
+  "0603044A":{
+    name:"Soldier Advanced Technology",
+    svc:"army", ba:"6.3", fy26:18.1, fy25:14.1,
+    book:"ARMY1", page:"R-1 Line 39",
+    r1line:"Line 39, Army Appropriation 2040A, Budget Activity 03",
+    r1source:"comptroller.war.gov/Portals/45/Documents/defbudget/FY2026/FY2026_r1.pdf",
+    r2desc:"Advanced technology development for soldier systems including subsistence, field equipment, protective gear, and soldier performance. Executed by DEVCOM Soldier Center (Natick, MA). NV003 (DLA SBIR — Flameless Ration Heater) already has DEVCOM Soldier Center informal co-sponsorship through this PE.",
+    r2source:"FY2026 DoD R-1 Exhibit Line 39 (comptroller.war.gov). DEVCOM Soldier Center: devcom.army.mil.",
+    history:"FY25 enacted: $14.1M → FY26: $18.1M (+28%)",
+    dla_relevance:"EPS 1+2 — NV003 FRH SBIR: DEVCOM Soldier Center co-sponsorship should be formalized in contract language to ensure Army adoption of DLA SBIR output."
+  },
+  "NAVY-IT":{
+    name:"Information Technology Development (Navy BA7)",
+    svc:"navy", ba:"6.7", fy26:209, fy25:354,
+    book:"NAVY48", page:"BA7 section",
+    r1line:"Navy RDT&E,N — Budget Activity 7, Operational Systems Development",
+    r1source:"secnav.navy.mil/fmc/fmb/Documents/26pres/RDTEN_BA4-8_Book.pdf",
+    r2desc:"Navy enterprise IT development including data integration, digital transformation, and enterprise services. Covers CANES (Consolidated Afloat Networks and Enterprise Services — $534M separately), IT Development activities, and enterprise data fabric. Navy is building large-scale data integration infrastructure across all platforms.",
+    r2source:"GovWin FY2026 Navy budget analysis: '$209M in RDT&E funds for Information Technology Development activities, a 41% reduction from FY2025.' Navy BA4-8 justification book (secnav.navy.mil).",
+    history:"FY25: $354M → FY26: $209M (-41%)",
+    dla_relevance:"EPS 4 + NV004: Navy is building enterprise data fabric at 209x the scale of DLA SBIR NV004. NV004 needs to be positioned as an integration layer on this infrastructure, not a replacement."
+  },
+  "NV001":{name:"Domestic Refractory Powders (Hypersonics/Ceramics)",svc:"sbir",ba:"SBIR",fy26:0.1,fy25:0,book:"SBIR",page:"DLA BAA Release 2"},
+  "NV002":{name:"Novel Rare Earth Element Separation Methods",svc:"sbir",ba:"SBIR",fy26:0.1,fy25:0,book:"SBIR",page:"DLA BAA Release 2"},
+  "NV003":{name:"Flameless Ration Heater Alternative (Magnesium-Free)",svc:"sbir",ba:"SBIR",fy26:0.1,fy25:0,book:"SBIR",page:"DLA BAA Release 2"},
+  "NV004":{name:"Enterprise Digital Thread w/ Mission-Aware Decision Intelligence",svc:"sbir",ba:"SBIR",fy26:0.1,fy25:0,book:"SBIR",page:"DLA BAA Release 2"},
+  "NV005":{name:"Agentic AI Cybersecurity and Penetration Testing",svc:"sbir",ba:"SBIR",fy26:0.1,fy25:0,book:"SBIR",page:"DLA BAA Release 2"},
+  "NV009a":{name:"Weapon System Readiness Program (WSRP)",svc:"sbir",ba:"SBIR",fy26:0.1,fy25:0,book:"SBIR",page:"DLA BAA Release 2"},
+  "NV009a":{name:"Weapon System Readiness Program (WSRP)",svc:"sbir",ba:"SBIR",fy26:0.1,fy25:0,book:"SBIR",page:"DLA BAA Release 2"},
+  "0603007A":{name:"Manpower, Personnel and Training Advanced Technology",svc:"army",ba:"6.3",fy26:14.0,fy25:17.0,book:"ARMY1",page:"R-1 Line ~37",r1line:"Army Appropriation 2040A, Budget Activity 03",r1source:"https://www.asafm.army.mil/Portals/72/Documents/BudgetMaterial/2026/Discretionary%20Budget/rdte/RDTE%20-%20Vol%201%20-%20Budget%20Activities%201-3.pdf",r2desc:"Advanced research into workforce training methods, knowledge management, and human performance optimization for Army personnel.",r2source:"Army FY2026 R-1 exhibit (asafm.army.mil).",history:"FY25: $17.0M to FY26: $14.0M (-16%)",dla_relevance:"EPS 5: Army funds training methodology research DLA has not touched."},
+  "0602180A":{name:"AI and Machine Learning Technologies (Applied Research)",svc:"army",ba:"6.2",fy26:14.0,fy25:20.0,book:"ARMY1",page:"R-1 Army BA2",r1line:"Army Appropriation 2040A, Budget Activity 02",r1source:"https://www.asafm.army.mil/Portals/72/Documents/BudgetMaterial/2026/Discretionary%20Budget/rdte/RDTE%20-%20Vol%201%20-%20Budget%20Activities%201-3.pdf",r2desc:"Applied research into AI and ML technologies for Army applications including logistics and supply chain decision support.",r2source:"Army FY2026 R-1 exhibit (asafm.army.mil).",history:"FY25: $20.0M to FY26: $14.0M (-32%)",dla_relevance:"EPS 1 and EPS 4: Army AI/ML applied research feeds into the data fabric NV004 is trying to parallel-develop at SBIR scale."},
+  "0603040A":{name:"AI and Machine Learning Advanced Technologies",svc:"army",ba:"6.3",fy26:20.0,fy25:30.0,book:"ARMY1",page:"R-1 Army BA3",r1line:"Army Appropriation 2040A, Budget Activity 03",r1source:"https://www.asafm.army.mil/Portals/72/Documents/BudgetMaterial/2026/Discretionary%20Budget/rdte/RDTE%20-%20Vol%201%20-%20Budget%20Activities%201-3.pdf",r2desc:"Advanced technology development in AI/ML for Army operations. Includes Advana platform integration and enterprise data analytics.",r2source:"Army FY2026 R-1 exhibit (asafm.army.mil).",history:"FY25: $30.0M to FY26: $20.0M (-32%)",dla_relevance:"EPS 1 and EPS 4: Army is building the enterprise AI/ML infrastructure NV004 should integrate with."},
+  "DHP-RDTE":{name:"Defense Health Program - RDT&E",svc:"dhp",ba:"6.1-6.7",fy26:973,fy25:1696,book:"DHP",page:"DHP Vols. I-II",r1line:"Defense Health Program Appropriation - consolidated RDT&E across multiple PEs under DHA",r1source:"https://comptroller.war.gov/Portals/45/Documents/defbudget/FY2026/budget_justification/pdfs/09_Defense_Health_Program/00-DHP_Vols_I_and_II_PB26.pdf",r2desc:"DHP RDT&E funds military medical research: Combat Casualty Care, Military Operational Medicine, Military-Relevant Infectious Diseases, Clinical & Rehabilitative Medicine, Medical Products & Diagnostics, and Health IT. FY26 net decrease of $722M vs FY25 reflects elimination of one-time Congressional Special Interest projects. Baseline $973M includes pharmaceutical supply chain R&D via USAMRDC.",r2source:"DHP FY2026 Budget Justification Vols. I & II, June 2025 (comptroller.war.gov). CRS Report IF13108 confirms $973M RDT&E request.",history:"FY25: $1,696M (includes Congressional adds) to FY26: $973M (return to baseline; -$722M net change)",dla_relevance:"EPS 15 HIGHEST PRIORITY: DHP funds pharmaceutical supply chain R&D through USAMRDC directly addressing DLA Troop Support $9B pharma supply gap. Engage Defense Health Agency (health.mil) for co-sponsorship."},
+  "NAVY-MANTECH":{name:"Navy Manufacturing Technology (ManTech)",svc:"navy",ba:"6.3",fy26:85.0,fy25:78.0,book:"NAVY13",page:"Navy BA1-3 Book",r1line:"Navy RDT&E,N - Manufacturing Technology program, Budget Activity 3",r1source:"https://www.secnav.navy.mil/fmc/fmb/Documents/26pres/RDTEN_BA1-3_Book.pdf",r2desc:"Navy ManTech: advanced manufacturing at NAVSEA depots, shipyards, and naval industrial base. Additive manufacturing for ship parts, castings/forgings qualification, and digital manufacturing. Navy is DLA largest customer for castings and forgings.",r2source:"Navy FY2026 RDT&E BA1-3 Justification Book (secnav.navy.mil). DoN FY2026 budget highlights confirm $5.7B shipbuilding industrial base investment.",history:"FY25: ~$78M to FY26: ~$85M (+9% estimate)",dla_relevance:"EPS 2 and EPS 3: Navy ManTech qualification methods directly affect DLA Castings portfolio. Coordinate between Navy ManTech PM and DLA ManTech (0603680S)."},
+  "NV009a":{name:"Weapon System Readiness Program (WSRP)",svc:"sbir",ba:"SBIR",fy26:0.1,fy25:0,book:"SBIR",page:"DLA BAA Release 2"},
+  // ── AIR FORCE ──
+  "0603199F":{name:"Sustainment Science and Technology (S&T)",svc:"af",ba:"6.3",fy26:12.9,fy25:5.7,book:"AF1",page:"R-1 Line 18",r1line:"Line 18, Air Force Appropriation 3600F, Budget Activity 03",r1source:"https://www.saffm.hq.af.mil/Portals/84/documents/FY26/FY26%20Air%20Force%20Research%20and%20Development%20Test%20and%20Evaluation%20Vol%20I.pdf",r2desc:"Advanced tech development to improve AF depot maintenance, supply chain, and logistics. Focus: digital depot tech, predictive maintenance AI, additive manufacturing for sustainment, workforce modernization at Air Logistics Complexes (Ogden UT, Oklahoma City OK, Warner Robins GA). FY2026 +128% increase. Executed through AFLCMC and AFSC.",r2source:"Air Force FY2026 RDT&E Justification Book Vol.1 p.301 (saffm.hq.af.mil). R-1 Line 18 confirmed.",history:"FY25: $5.7M to FY26: $12.9M (+128%)",dla_relevance:"EPS 7, 11, 16: AFSC depots are DLA largest industrial customer. AF Sustainment S&T develops digital depot tech directly applicable to DLA Distribution warehouse modernization. Engage AFLCMC (aflcmc.af.mil) as joint testbed partner."},
+  "0604776F":{name:"Deployment & Distribution Enterprise R&D",svc:"af",ba:"6.3/6.4",fy26:33.3,fy25:24.3,book:"AF1",page:"R-1 Lines 30+58",r1line:"Lines 30 (BA3: $28.3M) + 58 (BA4: $5.0M), Air Force Appropriation 3600F",r1source:"https://www.saffm.hq.af.mil/Portals/84/documents/FY26/FY26%20Air%20Force%20Research%20and%20Development%20Test%20and%20Evaluation%20Vol%20I.pdf",r2desc:"Advanced tech for AF deployment and distribution: airlift optimization, cargo in-transit visibility, automated distribution center operations, interoperability with DLA and Army logistics. AF operates DoD primary airlift network carrying DLA-managed commodities worldwide.",r2source:"AF FY2026 R-1 exhibit Lines 30 and 58 (saffm.hq.af.mil). Combined BA3+BA4 = $33.3M.",history:"FY25 combined: $24.3M to FY26: $33.3M (+37%)",dla_relevance:"EPS 12 and EPS 1: AF controls DoD strategic airlift. Tech here directly affects DLA in-transit visibility for air cargo. DLA AMC liaison opportunity for real-time cargo tracking integration."},
+  "0708051F":{name:"Rapid Sustainment Modernization (RSM)",svc:"af",ba:"6.4",fy26:32.7,fy25:50.0,book:"AF2",page:"Vol.2 p.537 / R-1 Line 79",r1line:"Line 79, Air Force Appropriation 3600F, Budget Activity 04",r1source:"https://www.saffm.hq.af.mil/Portals/84/documents/FY26/FY26%20Air%20Force%20Research%20and%20Development%20Test%20and%20Evaluation%20Vol%20I.pdf",r2desc:"Advanced development of sustainment modernization: AI predictive maintenance, supply chain automation, depot digitization. RSM prototypes next-gen sustainment at AFSC Air Logistics Complexes. Includes digital thread for weapon system parts, automated parts ID, intelligent ordering interfacing with DLA catalogues.",r2source:"AF FY2026 RDT&E Justification Book Vol.2 p.537 (saffm.hq.af.mil). R-1 Line 79.",history:"FY25: $50.0M to FY26: $32.7M (-35%, consolidation)",dla_relevance:"EPS 2 and EPS 7: RSM develops parts ID and intelligent ordering that interfaces with DLA wholesale supply system. DLA Weapon System Supply Chains should be named RSM stakeholders."},
+  "0603680F":{name:"Manufacturing Technology (ManTech) - Air Force",svc:"af",ba:"6.3",fy26:38.9,fy25:116.1,book:"AF1",page:"R-1 Line 28",r1line:"Line 28, Air Force Appropriation 3600F, Budget Activity 03",r1source:"https://www.saffm.hq.af.mil/Portals/84/documents/FY26/FY26%20Air%20Force%20Research%20and%20Development%20Test%20and%20Evaluation%20Vol%20I.pdf",r2desc:"Joint DoD ManTech (AF component). Advanced manufacturing at AFSC depots and AF industrial base: additive manufacturing, casting/forging innovation, digital manufacturing, advanced materials processing. AFSC depots are among DLA Castings portfolio largest customers.",r2source:"AF FY2026 R-1 Line 28 (saffm.hq.af.mil). -67% decrease reflects consolidation, not termination.",history:"FY25: $116.1M to FY26: $38.9M (-67%, major restructure)",dla_relevance:"EPS 2 and EPS 3: AF ManTech at AFSC develops casting/forging qualification methods. Coordinate with DLA ManTech (0603680S) to avoid redundant investment."},
+  "0604860F":{name:"Operational Energy and Installation Resilience",svc:"af",ba:"6.4",fy26:49.5,fy25:25.4,book:"AF2",page:"R-1 Line 60",r1line:"Line 60, Air Force Appropriation 3600F, Budget Activity 04",r1source:"https://www.saffm.hq.af.mil/Portals/84/documents/FY26/FY26%20Air%20Force%20Research%20and%20Development%20Test%20and%20Evaluation%20Vol%20I.pdf",r2desc:"Energy resilience for AF installations and deployed forces: alternative fuel qualification (SAF, synthetic fuels), fuel storage optimization, energy storage, microgrid technology. USAF is DLA Energy largest customer at ~$8B/year. Fuel quality specifications developed here become DLA Energy procurement standards.",r2source:"AF FY2026 R-1 Line 60 (saffm.hq.af.mil). +95% FY26 increase reflects accelerated installation energy resilience investment.",history:"FY25: $25.4M to FY26: $49.5M (+95%)",dla_relevance:"EPS 6 and EPS 15 (Bulk Fuel QA): DLA Energy supplies ~$8B annual aviation fuel to USAF. AF operational energy R&D sets fuel quality specs DLA Energy implements. DLA Energy should co-sponsor alternative fuel qualification activities."},
+  // ── SPACE FORCE ──
+  "0604201F-SF":{name:"PNT Resiliency, Mods, and Improvements (Space Force)",svc:"sf",ba:"6.5",fy26:125.7,fy25:214.9,book:"SF",page:"R-1 Line 85",r1line:"Line 85, Appropriation 3600F, Budget Activity 05 (Space Force component)",r1source:"https://www.saffm.hq.af.mil/Portals/84/documents/FY26/FY26%20Space%20Force%20Research%20and%20Development%20Test%20and%20Evaluation.pdf",r2desc:"Position, Navigation, and Timing resilience: alternative PNT sources, GPS anti-jamming, anti-spoofing, M-Code modernization. DLA in-transit visibility and asset tracking at distribution nodes depends on GPS integrity. Asset tracking failures in GPS-contested environments are an EPS 12 problem with no DLA R&D response.",r2source:"Space Force FY2026 RDT&E Justification Book (saffm.hq.af.mil). R-1 Line 85 confirmed.",history:"FY25: $214.9M to FY26: $125.7M (-42%, restructure to BA05 primary)",dla_relevance:"EPS 12 (Asset Visibility): DLA in-transit visibility depends on GPS-based tracking. USSF PNT R&D develops GPS-resilient positioning. Engage Space Operations Command (spacecom.mil)."},
+  // ── DARPA ──
+  "0603640M":{name:"USMC Advanced Technology Demonstration (ATD)",svc:"mc",ba:"6.3",fy26:309.7,fy25:296.1,book:"MC",page:"R-1 Line 19",r1line:"Line 19, Navy Appropriation 2040N, Budget Activity 03",r1source:"https://comptroller.war.gov/Portals/45/Documents/defbudget/FY2026/FY2026_r1.pdf",r2desc:"USMC ATD ($347M total: $309.7M disc + $37.4M recon) funds Marine Corps transition of technologies into operational capability. Includes expeditionary logistics automation, contested logistics tracking for distributed MAGTF forces, EABO sustainment research, and pharmaceutical/medical supply for austere forward-deployed environments. Force Design 2030-enabling technologies across logistics, communications, and fire support.",r2source:"FY2026 DoD R-1 Exhibit, Navy section Line 19 (comptroller.war.gov). Scribd R-1 summary confirms $309.7M disc + $37.4M recon = $347.1M total.",history:"FY24 actuals: $455M to FY25 enacted: $296M to FY26 request: $347M (+17%)",dla_relevance:"EPS 12 (Asset Visibility) and EPS 15 (Medical/Pharma QA): USMC ATD funds contested logistics tracking and austere medical supply — harder versions of DLA in-transit visibility and pharmaceutical supply chain problems. Contact: Marine Corps Systems Command (mcsc.marines.mil)."},
+  "0206624M":{name:"Marine Corps Combat Services Support",svc:"mc",ba:"6.7",fy26:20.4,fy25:33.6,book:"MC",page:"R-1 Line 233",r1line:"Line 233, Navy Appropriation 2040N, Budget Activity 07",r1source:"https://comptroller.war.gov/Portals/45/Documents/defbudget/FY2026/FY2026_r1.pdf",r2desc:"Operational systems development for USMC Combat Service Support — the logistics/sustainment element of the MAGTF. Covers supply chain automation for forward-deployed units, field feeding, fuel distribution, ammunition management, and maintenance support. CSS systems directly operate DLA-managed commodities: food (DLA Troop Support), fuel (DLA Energy), parts (DLA weapon system supply chains).",r2source:"FY2026 DoD R-1 Exhibit Line 233 (comptroller.war.gov). -39% decrease reflects CSS program consolidation.",history:"FY24: $28.5M to FY25: $33.6M to FY26: $20.4M (-39%)",dla_relevance:"EPS 1, 6, 15 DIRECT: USMC CSS is the forward operational customer for DLA Troop Support, DLA Energy, and weapon system supply chains. CSS technology development reflects requirements DLA must meet. DLA has no stakeholder role. Marine Corps Systems Command (MCSC) Quantico VA should be engaged immediately."},
+    "DARPA-LOG":{name:"DARPA - Logistics/Supply Chain AI (Relevant Programs)",svc:"darpa",ba:"6.1-6.3",fy26:4900,fy25:4700,book:"DARPA",page:"DARPA FY2026 Justification Book",r1line:"DARPA Appropriation 0400D - multiple PEs; agency total ~$4.9B FY26",r1source:"https://comptroller.war.gov/Portals/45/Documents/defbudget/FY2026/budget_justification/pdfs/03_RDT_and_E/RDTE_DARPA_PB_2026.pdf",r2desc:"DARPA programs relevant to DLA include: Autonomous Logistics (supply chain under denied/disrupted conditions); Materials Genomics (accelerating materials qualification - EPS 2, 10); Explainable AI/XAI (demand forecasting - EPS 1); Molecular Informatics (critical materials ID - EPS 10). Outputs transition to Services 5-10 years post-research, then to DLA. DLA J68 has no DARPA liaison or technology watch program.",r2source:"DARPA FY2026 RDT&E Justification Book (comptroller.war.gov). Agency total from DoD R-1 DARPA summary.",history:"FY25: ~$4.7B to FY26: ~$4.9B (+4%)",dla_relevance:"EPS 1, 2, 10, 12: DARPA is the upstream source of tech that becomes Army/Navy programs 5-10 years later. DLA J68 should designate a DARPA Technology Watch Lead at zero new cost."},
+
+};
+
+var CONTACT_ORGS = {
+  "USAMRDC":{name:"Army Medical Research & Development Command", url:"https://mrdc.amedd.army.mil/"},
+  "ARL"    :{name:"Army Research Laboratory — Materials Division", url:"https://www.arl.army.mil/"},
+  "DEVCOM" :{name:"DEVCOM Army Research Laboratory", url:"https://www.devcom.army.mil/"},
+  "PEOSTRI":{name:"PEO STRI — Program Executive Office for Simulation, Training & Instrumentation", url:"https://www.peostri.army.mil/"},
+  "SOCOM_J4":{name:"USSOCOM J4 (Logistics)", url:"https://www.socom.mil/"},
+  "LTTI"   :{name:"Army Logistics Technology Transition Initiative", url:"https://www.army.mil/"},
+  "NAVSEA_PEO":{name:"NAVSEA Program Executive Offices", url:"https://www.navsea.navy.mil/"},
+  "CYBERCOM":{name:"USCYBERCOM / NSA Cybersecurity Directorate", url:"https://www.cybercom.mil/"},
+};
+
+var F0 = {
+    id:"f15", eps:[15], pri:"pri", types:["free","mod"], svcs:["army","socom"],
+    title:"Quality Assurance — Medical & Pharmaceutical Supply Chain (~$9B · Zero DLA R&D)",
+    sub:"Army jumped Medical Technology +109% to $143M in FY2026. SOCOM Warrior Systems ($330M) covers medical supply in contested environments. DLA has funded zero R&D in its pharmaceutical supply chain.",
+    dark:"EPS 15 medical/pharma sub-chain (~$9B annual) has zero SBIR topics and zero active R&D projects. Every active EPS 15 project addresses food packaging or C&T QA — not pharmaceuticals.",
+    pes:["0602787A","1160431BB","1160401BB"],
+    finding:"Army Medical Technology applied research jumped 109% in FY2026 to $143M. SOCOM Warrior Systems ($330M) covers medical supply in contested and forward-deployed environments — exactly where DLA pharmaceutical supply chain failure has highest consequence. Neither program names DLA as a stakeholder or transition partner. The Army is funding the upstream science; DLA should be the supply chain application and transition vehicle for a $9B supply chain that receives zero dedicated R&D.",
+    actions:[
+      {type:"free", label:"Free rider opportunity", text:"DLA Troop Support medical sub-chain PM should formally request stakeholder status on Army PE 0602787A. Army Medical Technology needs a defense supply chain transition partner with pharmaceutical throughput. DLA has $9B annually. The ask is a letter — not a contract.", links:[{label:"Army Medical R&D Command",key:"USAMRDC"},{label:"Army BA1-3 Justification Book ↗",src:"ARMY1"}]},
+      {type:"mod",  label:"SBIR action", text:"Write one DLA SBIR topic — 'Pharmaceutical supply chain QA for forward-deployed medical logistics' — positioned as the application layer for Army/SOCOM medical tech outputs. At $100K Phase I, DLA establishes a transition claim without funding basic research.", links:[{label:"DLA SBIR/STTR page ↗",src:"SBIR"},{label:"SOCOM Justification Book ↗",src:"SOCOM"}]},
+    ],
+    eps_refs:[15]
+  };
+var F1 = {
+    id:"f10", eps:[10], pri:"pri", types:["free","dup"], svcs:["army"],
+    title:"Critical Material Reclamation — Army Has Complete TRL Ladder ($44M)",
+    sub:"Army Biotechnology for Materials spans Applied (TRL 2-4) → Advanced (TRL 3-5) → Dem/Val (TRL 5-7). DLA SBIR NV002 is funding rare earth separation at one-tenth the investment Army already has in this space.",
+    dark:"$29B+ excess property managed annually. 0 SBIR topics. 2 active projects. NV002 (Rare Earth Separation, $100K Phase I) may be duplicating Army ARL research at lower TRL.",
+    pes:["0602386A","0603386A","0604386A"],
+    finding:"Army has a staged $44M materials biotechnology pipeline covering the full TRL spectrum. The Dem/Val PE ($11M, TRL 5-7) is completing validation of materials separation and processing techniques — including rare earth bio-extraction — that DLA Disposition needs to identify and recover critical materials from excess property. DLA SBIR NV002 attempts to develop basic rare earth separation science at $100K Phase I while Army Research Laboratory may already have this at TRL 5+.",
+    actions:[
+      {type:"dup",  label:"Duplication risk (NV002)", text:"Before releasing NV002 Phase II, request a technology landscape briefing from Army Research Laboratory Materials Division. If ARL has working rare earth separation at TRL 5+, NV002 Phase II investment is better spent on DLA supply chain integration and qualification — not basic materials science.", links:[{label:"Army Research Laboratory ↗",key:"ARL"},{label:"Army BA4A (Dem/Val PE) ↗",src:"ARMY4"}]},
+      {type:"free", label:"Free rider — highest priority", text:"DLA Disposition Services should formally request to be named as a transition partner on Army PE 0604386A (Dem/Val). This PE needs an operational environment with a real critical materials waste stream. DLA processes $29B in excess property annually. The pairing is direct. The ask is a letter.", links:[{label:"Army Research Laboratory ↗",key:"ARL"},{label:"DLA RDT&E Justification Book ↗",src:"DLA"}]},
+    ],
+    eps_refs:[10,2]
+  };
+var F2 = {
+    id:"f5", eps:[5], pri:"hi", types:["free","mod"], svcs:["army"],
+    title:"Turnover & Upskilling — Army Synthetic Training Environment ($241M, +109%)",
+    sub:"Army's STE is building AI-adaptive training infrastructure identical in structure to DLA's EPS 5 training gaps. DLA has no R&D in workforce training methodology. The infrastructure already exists.",
+    dark:"No DLA R&D in workforce training methodology. Knowledge silos in casting, energy QA, and procurement workforce are entirely unaddressed.",
+    pes:["0604121A","0602785A","0603007A"],
+    finding:"Army's Synthetic Training Environment ($241M, up 109% in FY26) is building AI-driven simulation infrastructure for adaptive learning. The underlying technology — AI-adaptive curriculum, knowledge capture from senior personnel, scalable digital training — maps directly to DLA's EPS 5 training gaps. DLA's specific problems (informal OJT, inability to scale acquisition workforce training, knowledge silos in casting and energy QA) are structurally identical to Army force training challenges, just in a civilian logistics context.",
+    actions:[
+      {type:"free", label:"Free rider opportunity", text:"DLA J1 (HR) should engage Army G1 and the STE program office (PEO STRI, Orlando) to explore civilian/logistics workforce applications of STE infrastructure. Army needs realistic non-combat test environments for STE generalizability. DLA's acquisition workforce is an immediate candidate.", links:[{label:"PEO STRI ↗",key:"PEOSTRI"},{label:"Army BA4A (STE PE) ↗",src:"ARMY4"}]},
+      {type:"mod",  label:"MIPR co-investment", text:"Army PE 0602785A (Manpower/Training Technology Applied, $17M) explicitly funds workforce training methodology research. DLA could contribute $1–2M via MIPR for a logistics-workforce-specific project within this PE — gaining access to all outputs at marginal cost. No new contract required.", links:[{label:"Army BA1-3 Justification Book ↗",src:"ARMY1"}]},
+    ],
+    eps_refs:[5]
+  };
+var F3 = {
+    id:"f16", eps:[16], pri:"hi", types:["free"], svcs:["army"],
+    title:"Manual Warehouse Tasks — Army Robotics Development ($35M, +169%)",
+    sub:"Army autonomous ground robots and logistics equipment directly address DLA Distribution's EPS 16 warehouse automation gap. Army Robotics jumped 169% in FY2026. DLA has one RFID project.",
+    dark:"1 active project (RFID inventory management). 0 SBIR topics addressing warehouse automation. No link to Army robotics programs.",
+    pes:["0604017A","0603804A"],
+    finding:"Army Robotics Development ($35M, +169% in FY26) funds autonomous ground vehicles and material handling robots for military logistics environments. The technology — autonomous inventory transport, hazmat handling, robotic loading/unloading — maps directly to DLA Distribution's EPS 16 manual warehouse problem. Robotics that can operate in combat logistics environments will exceed the requirements of DLA's distribution centers, making them immediately applicable as they exit Army testing.",
+    actions:[
+      {type:"free", label:"Free rider — T&E partnership", text:"DLA Distribution (New Cumberland, PA) should register as a secondary test site for Army Robotics Development (PE 0604017A). Army needs realistic warehouse environments to validate autonomous material handling. DLA has 26 distribution centers. A T&E MOU with DEVCOM costs nothing and creates a direct pipeline to Army-funded robotics technology.", links:[{label:"DEVCOM Army Research Laboratory ↗",key:"DEVCOM"},{label:"Army BA4A (Robotics PE) ↗",src:"ARMY4"}]},
+    ],
+    eps_refs:[16]
+  };
+var F4 = {
+    id:"f14", eps:[1,4], pri:"hi", types:["dup","mod","sbir"], svcs:["army","navy"],
+    title:"AI/ML + Enterprise Digital Thread — NV004 Structurally Misaligned",
+    sub:"Army ($113M in AI/ML + Network C3I) and Navy ($209M IT Development) are building the infrastructure NV004 is trying to independently develop. NV004 is likely outpaced before Phase II delivers.",
+    dark:"NV004 attempts a federated enterprise API layer via $100K SBIR. Army and Navy are building enterprise data fabric at hundreds of millions per year.",
+    pes:["0603463A","0602180A","0603040A","NAVY-IT"],
+    finding:"DLA SBIR NV004 is building a 'federated API layer connecting DLA's existing systems.' Army is spending $113M on Network C3I advanced technology and AI/ML research. Navy is spending $209M on IT development including enterprise data integration. Both Services are building enterprise data fabric at far greater scale. NV004 is at risk of producing a DLA-specific capability that is immediately obsolete relative to what Army and Navy are building — and cannot integrate with either.",
+    actions:[
+      {type:"dup",  label:"Structural mismatch (NV004)", text:"Before Phase II award, require the NV004 performer to demonstrate integration with Army Advana and Navy enterprise data fabric — not standalone capability. If the performer can't do this, the SBIR is building a dead end.", links:[{label:"Army BA1-3 (Network C3I PE) ↗",src:"ARMY1"},{label:"Navy BA4-8 (IT Development PE) ↗",src:"NAVY48"}]},
+      {type:"mod",  label:"Reframe NV004", text:"Reposition NV004 Phase II as a 'DLA logistics workflow integration layer' — a lightweight connector that exposes DLA-specific supply chain data to Army/Navy enterprise analytics platforms. Achievable at SBIR scale. Creates a transition path rather than a stranded asset.", links:[{label:"DoD R-1 Exhibit ↗",src:"R1"}]},
+    ],
+    eps_refs:[1,4,9,13]
+  };
+var F5 = {
+    id:"f2", eps:[2,10], pri:"hi", types:["dup","sbir"], svcs:["army"],
+    title:"Vendor Risk & Materials Science — NV001 & NV002 Performer Overlap Risk",
+    sub:"Army's $44M Biotechnology for Materials pipeline covers refractory powders and rare earth separation. DLA's NV001/NV002 performers may already be on Army contracts. No landscape check has been done.",
+    dark:"NV001 and NV002 fund basic materials science at $100K Phase I while Army funds the same domain at $25–36M. No cross-reference of performers has occurred.",
+    pes:["0603386A","0604386A","NV001","NV002"],
+    finding:"Army's Biotechnology for Materials program covers the same technical domains as DLA SBIR NV001 (refractory powders) and NV002 (rare earth separation) at significantly higher funding levels and potentially higher TRL. Performers on NV001 and NV002 may already be on Army Research Laboratory contracts working in Army-funded research consortia. Without a performer landscape check, DLA risks funding Phase II work that duplicates Army-funded science at one-tenth the investment.",
+    actions:[
+      {type:"dup",  label:"Pre-award action (NV001, NV002)", text:"Before NV001 and NV002 Phase II selection, query USASpending.gov and Army Research Laboratory award databases for active contracts with the same performers in refractory and rare earth domains. If overlap exists, reposition the Phase II scope as DLA supply chain qualification — not materials science development.", links:[{label:"USASpending.gov ↗",url:"https://www.usaspending.gov/"},{label:"Army Research Laboratory ↗",key:"ARL"},{label:"Army BA4A (Dem/Val PE) ↗",src:"ARMY4"}]},
+      {type:"sbir", label:"SBIR repositioning (NV001, NV002)", text:"NV001 and NV002 are most valuable as DLA-specific supply chain qualification pathways — taking Army-developed materials to DLA procurement standards. Reframe Phase II deliverables as qualification-for-DLA-acquisition, not basic materials science.", links:[{label:"DLA SBIR/STTR ↗",src:"SBIR"}]},
+    ],
+    eps_refs:[2,10]
+  };
+var F6 = {
+    id:"f12", eps:[12], pri:"mod", types:["free"], svcs:["socom","navy"],
+    title:"Asset Visibility — SOCOM Contested Logistics Tracking ($152M ATD)",
+    sub:"SOCOM Advanced Technology Development includes contested environment asset tracking that exceeds DLA's peacetime requirements — making it immediately transferable upon transition.",
+    dark:"DLA has RFID-based ITV projects but no connection to SOCOM contested logistics technology that solves harder versions of the same tracking problems.",
+    pes:["1160402BB"],
+    finding:"SOCOM Advanced Technology Development ($152M) funds contested logistics capabilities — tracking assets in denied and degraded environments, anti-tamper and anti-spoofing for logistics data. DLA's EPS 12 problems (in-transit visibility, cybersecurity risks to tracking data, cargo theft) are the same technical challenges in a peacetime context. Technology that clears SOCOM's operational bar will exceed DLA's requirements — making it transition-ready immediately.",
+    actions:[
+      {type:"free", label:"Free rider — technology briefing", text:"DLA Distribution should engage SOCOM J4 (Logistics) for technology readiness briefings on contested logistics tracking solutions. Technologies operational in SOCOM environments will exceed DLA's peacetime needs — no further development needed before DLA deployment.", links:[{label:"USSOCOM J4 ↗",key:"SOCOM_J4"},{label:"SOCOM Justification Book ↗",src:"SOCOM"}]},
+    ],
+    eps_refs:[12]
+  };
+var F7 = {
+    id:"fnv3", eps:[1,2], pri:"mod", types:["free","sbir"], svcs:["army"],
+    title:"NV003 — Flameless Ration Heater: Best-Structured Joint Transition in DLA SBIR Portfolio",
+    sub:"Already co-sponsored with DEVCOM Soldier Center. Army Soldier Advanced Technology provides institutional home. The co-sponsorship appears in the topic but is not formalized in contract language.",
+    dark:"NV003 has the best transition structure of any DLA SBIR but the Army co-sponsorship commitment is informal. Without formalization, DLA holds the output with no Army buyer.",
+    pes:["0603044A","NV003"],
+    finding:"NV003 is the strongest-structured DLA SBIR because it already has Army DEVCOM Soldier Center co-sponsorship embedded in the topic. The Army's Soldier Advanced Technology PE ($18M) funds exactly the soldier system improvements that an FRH alternative serves. But the co-sponsorship is informal — it appears in the topic description and is not reflected in contract language. This is the model for how all DLA SBIRs should work, and it needs to be locked in.",
+    actions:[
+      {type:"free", label:"Formalize now — one contract clause", text:"NV003 Phase I/II contract should include DEVCOM Soldier Center as a named co-transition partner with a specific obligation to evaluate the technology for Army adoption within 12 months of Phase II completion. This requires a one-paragraph contract modification, not a new agreement.", links:[{label:"DEVCOM Army Research Laboratory ↗",key:"DEVCOM"},{label:"Army BA1-3 (Soldier Advanced Tech PE) ↗",src:"ARMY1"}]},
+    ],
+    eps_refs:[1,2]
+  };
+var F8 = {
+    id:"fnv9", eps:[1,11], pri:"mod", types:["mod","sbir"], svcs:["army","navy"],
+    title:"NV009a — WSRP Performers Lack Service TDP Connections",
+    sub:"WSRP is DLA's most mission-aligned SBIR. Performers are small manufacturers doing reverse engineering in isolation. Army logistics TDP repositories and NAVSEA technical data could cut their qualification timelines.",
+    dark:"WSRP Phase II performers have no systematic connection to Service TDP repositories or engineering authorities who could co-sponsor Source Approval Requests.",
+    pes:["0603804A","NV009a"],
+    finding:"WSRP directly addresses weapon system parts unavailability through reverse engineering and Source Approval Requests. Performers are typically small manufacturers working without access to Service technical data repositories. Army Logistics Technology Transition Initiative and NAVSEA PEO maintain TDP repositories and qualification methodologies that would accelerate WSRP performer timelines. DLA J68 has the relationships to broker this connection — and currently does not.",
+    actions:[
+      {type:"mod", label:"Brokerage action — convene a workshop", text:"DLA J68 should convene a WSRP-to-Service TDP connector session bringing WSRP Phase II performers together with Army Logistics Technology Transition Initiative contacts and NAVSEA PEO representatives. Goal: connect small businesses to existing Service technical data infrastructure, shortening SAR qualification timelines.", links:[{label:"Army Logistics Technology Transition Initiative ↗",key:"LTTI"},{label:"NAVSEA PEO Offices ↗",key:"NAVSEA_PEO"},{label:"DLA SBIR/STTR ↗",src:"SBIR"}]},
+    ],
+    eps_refs:[1,2]
+  };
+var FA1 = {id:"faf1",eps:[7,11],pri:"hi",types:["free","mod"],svcs:["af"],
+  title:"AFSC Depot Modernization — DLA Gets the Tech for Free If It Asks",
+  sub:"AF spends $79M+ on depot sustainment S&T, deployment R&D, and rapid sustainment modernization. DLA is AFSC largest parts supplier. Neither program names DLA as a stakeholder.",
+  dark:"EPS 7 (Weapon System Parts) and EPS 11 (Depot Interface) have zero DLA R&D. AFSC depots process billions in DLA-supplied parts annually with no R&D coordination mechanism.",
+  pes:["0603199F","0604776F","0708051F"],
+  finding:"Air Force Sustainment Center operates 3 Air Logistics Complexes (Ogden UT, Oklahoma City OK, Warner Robins GA) — collectively DLA largest industrial customer. AF is funding $79M+ in sustainment S&T with zero DLA named as a stakeholder. Digital depot technologies — automated parts ID, AI demand forecasting, predictive maintenance — are technologies DLA needs and funds separately at smaller scale.",
+  actions:[
+    {type:"free",label:"Stakeholder request — costs nothing",text:"DLA J68 should formally request stakeholder status in AFSC/AFLCMC Rapid Sustainment Modernization (PE 0708051F). RSM needs an enterprise supply chain partner to validate parts ordering automation. A letter to the AFLCMC RSM PM is the entire ask.",links:[{label:"AFLCMC",url:"https://www.aflcmc.af.mil/"},{label:"AF RDT&E Book Vol.1",src:"AF1"}]},
+    {type:"mod",label:"Joint data-sharing MOU at AFSC",text:"DLA Distribution should formalize data-sharing with AFSC making DLA parts demand data available to AF Sustainment S&T researchers. DLA gets access to AFSC digital depot tech at zero R&D cost.",links:[{label:"AFSC",url:"https://www.afsc.af.mil/"},{label:"AF RDT&E Book Vol.1",src:"AF1"}]}
+  ],
+  eps_refs:[7,11,1]
+};
+var FA2 = {id:"faf2",eps:[6],pri:"mod",types:["free","mod"],svcs:["af"],
+  title:"AF Fuel R&D ($49.5M, +95%) — DLA Energy Is the Implementation Vehicle with No Seat at the Table",
+  sub:"USAF is DLA Energy largest customer at ~$8B/year. Alternative fuel qualifications AF develops become DLA procurement standards — but DLA has no co-sponsor role on any AF operational energy PE.",
+  dark:"EPS 6 (Fuel Supply Reliability) has no dedicated DLA R&D. DLA Energy QA standards are driven by Service fuel specs DLA has no input into developing.",
+  pes:["0604860F"],
+  finding:"AF Operational Energy & Installation Resilience (PE 0604860F) jumped 95% in FY2026 to $49.5M. This program qualifies alternative fuels, develops fuel storage optimization, and sets quality specifications. Every fuel quality standard developed here becomes a DLA Energy procurement requirement. DLA Energy is not a named co-sponsor on any AF operational energy PE.",
+  actions:[
+    {type:"free",label:"Co-sponsorship request",text:"DLA Energy should formally request co-sponsor status on AF PE 0604860F. AF operational energy needs a fuel supply chain partner for qualification logistics. DLA Energy has the supply network. Include DLA Energy in the PE transition plan as named procurement implementation agency.",links:[{label:"AF RDT&E Book Vol.2",src:"AF2"},{label:"DLA Energy",url:"https://www.energy.dla.mil/"}]}
+  ],
+  eps_refs:[6,15]
+};
+var FD1 = {id:"fdhp",eps:[15],pri:"pri",types:["free","mod","sbir"],svcs:["dhp"],
+  title:"Defense Health Program ($973M RDT&E) — The Direct Answer to EPS 15 Pharma Gap",
+  sub:"DHP funds $973M in medical R&D including pharmaceutical supply chain research through USAMRDC. DLA Troop Support manages the $9B pharmaceutical supply chain these programs support. Zero formal coordination exists.",
+  dark:"EPS 15 medical/pharma sub-chain: DLA Troop Support manages ~$9B pharma/medical supply annually with zero R&D. DHP funds pharma supply R&D with no DLA named as transition partner.",
+  pes:["DHP-RDTE","0602787A","1160431BB"],
+  finding:"DHP FY2026 RDT&E request is $973M — baseline includes pharmaceutical supply chain R&D, medical logistics research, and Health IT programs directly relevant to DLA Troop Support pharmaceutical supply chain. USAMRDC executes DHP research including pharmaceutical procurement QA. DLA Troop Support manages the actual supply chain these technologies are meant to improve. No formal transition mechanism exists.",
+  actions:[
+    {type:"free",label:"DHA engagement — immediate",text:"DLA Troop Support medical/pharma division director should formally engage Defense Health Agency R&D directorate to establish DLA as a named transition partner for pharmaceutical supply chain research. One coordination agreement — not funding.",links:[{label:"Defense Health Agency",url:"https://www.health.mil/"},{label:"USAMRDC",url:"https://mrdc.amedd.army.mil/"},{label:"DHP RDT&E Book",src:"DHP"}]},
+    {type:"sbir",label:"SBIR topic — DHP-to-DLA transition vehicle",text:"Write one DLA SBIR topic framed as applying DHP pharmaceutical supply R&D to the DLA operational supply chain. Positions DLA as the bridge between DHP $973M research and the actual military pharma supply chain.",links:[{label:"DLA SBIR/STTR",src:"SBIR"},{label:"DHP Justification Book",src:"DHP"}]}
+  ],
+  eps_refs:[15]
+};
+var FM1 = {id:"fmantech",eps:[2,3],pri:"mod",types:["dup","mod"],svcs:["af","navy","army"],
+  title:"Four Parallel ManTech Programs, Zero Cross-Service Coordination",
+  sub:"Army ($44M Biotech for Materials), Air Force ($38.9M ManTech), Navy (~$85M ManTech), and DLA ($17M ManTech) all run parallel manufacturing programs with documented overlap in castings and materials. No coordination mechanism exists.",
+  dark:"EPS 2 and EPS 3: Four separate ManTech programs fund overlapping research in castings, forgings, and AM with no joint coordination. DLA ManTech portfolio managers have no formal coordination with Service ManTech counterparts.",
+  pes:["0603680F","NAVY-MANTECH","0603386A","0604386A"],
+  finding:"Army, AF, Navy, and DLA each run a separate Manufacturing Technology program. All four fund overlapping research in castings qualification, additive manufacturing, and advanced materials. AFSC is DLA largest casting customer. NAVSEA is DLA largest forging customer. Despite this shared industrial base, there is no formal cross-program coordination. Performers on DLA SBIR NV001 and NV002 may already hold Army Biotech for Materials contracts — and DLA has not checked.",
+  actions:[
+    {type:"dup",label:"Cross-program coordination — zero cost",text:"DLA J68 should convene a tri-annual ManTech cross-program coordination meeting with Army, AF, and Navy ManTech PMs. Identify performer overlap, align test/eval schedules, establish shared technical data rights. No incremental funding required.",links:[{label:"AF RDT&E Book Vol.1",src:"AF1"},{label:"Army BA4A",src:"ARMY4"},{label:"Navy BA1-3",src:"NAVY13"}]},
+    {type:"sbir",label:"NV001/NV002 performer landscape check",text:"Before NV001 and NV002 Phase II award, query USASpending.gov and Army/Navy ManTech award databases for active contracts with Phase I winners. If overlap found, reframe Phase II scope as DLA supply chain qualification — not basic materials science.",links:[{label:"USASpending.gov",url:"https://www.usaspending.gov/"},{label:"DLA SBIR/STTR",src:"SBIR"}]}
+  ],
+  eps_refs:[2,3,10]
+};
+var FS1 = {id:"fsfdarpa",eps:[12,1],pri:"mod",types:["free"],svcs:["sf","darpa"],
+  title:"Space Force PNT ($125.7M) + DARPA Logistics AI — DLA Has No Technology Watch Program",
+  sub:"Space Force funds $125.7M in GPS/PNT resilience directly relevant to DLA asset tracking. DARPA funds foundational logistics AI that becomes Army/Navy programs in 5-7 years. DLA J68 has no DARPA liaison and no Space Force PNT coordination.",
+  dark:"EPS 12 and EPS 1: DLA in-transit visibility depends entirely on GPS. No DLA coordination with USSF PNT programs. No DARPA technology watch — DLA is consistently 5-10 years behind technology that eventually becomes its operational environment.",
+  pes:["0604201F-SF","DARPA-LOG"],
+  finding:"USSF PNT Resiliency ($125.7M) develops GPS anti-jamming, anti-spoofing, and alternative positioning. DLA entire in-transit visibility depends on GPS integrity — an asset tracking failure in a GPS-contested environment is an EPS 12 problem with no DLA R&D response. DARPA simultaneously funds foundational logistics AI and autonomous supply chain research that will become Service programs in 5-10 years. DLA J68 has no DARPA liaison program to identify these before they mature.",
+  actions:[
+    {type:"free",label:"USSF PNT coordination",text:"DLA Distribution should engage USSF Space Operations Command (SpOC) to identify PNT resilience technologies applicable to DLA asset tracking in GPS-contested environments. Quarterly brief request — not a procurement action.",links:[{label:"Space Force RDT&E Book",src:"SF"},{label:"SpOC",url:"https://www.spacecom.mil/"}]},
+    {type:"free",label:"DARPA tech watch — designate now",text:"DLA J68 should designate one analyst as DARPA Technology Watch Lead. Deliverable: quarterly one-page memo on DARPA programs with 5-7 year DLA relevance. Cost: zero new funding. Requires existing TS clearance only.",links:[{label:"DARPA Justification Book",src:"DARPA"},{label:"DARPA Programs",url:"https://www.darpa.mil/work-with-us/opportunities"}]}
+  ],
+  eps_refs:[12,1]
+};
+var FMC = {id:"fmc",eps:[12,15,6],pri:"hi",types:["free","mod"],svcs:["mc"],
+  title:"USMC Combat Services Support ($20.4M) + ATD ($347M) — DLA Supplies the MAGTF with No Stakeholder Role",
+  sub:"USMC CSS directly operates DLA supply chains in forward-deployed environments. ATD funds contested logistics tracking and austere medical supply — harder versions of DLA EPS 12 and 15 problems. DLA has no named role in either program.",
+  dark:"EPS 12 and EPS 15: Marine Corps is developing contested logistics tracking and austere-environment medical supply systems that solve harder versions of DLA in-transit visibility and pharmaceutical supply chain problems. DLA has no stakeholder relationship with USMC ATD or CSS programs.",
+  pes:["0206624M","0603640M"],
+  finding:"Marine Corps Combat Services Support (PE 0206624M, $20.4M) develops the logistics systems that operate DLA supply chains in deployed MAGTF environments. Every system consumes DLA-managed commodities: USMC field feeding uses DLA Troop Support subsistence; USMC fuel distribution uses DLA Energy fuel; USMC maintenance uses DLA weapon system parts. The USMC ATD program ($347M total, PE 0603640M) funds contested logistics tracking and EABO sustainment research — solving harder versions of DLA EPS 12 and 15 problems. DLA is not a named stakeholder in either program. Marine Corps Systems Command (MCSC) at Quantico VA manages both.",
+  actions:[
+    {type:"free",label:"MCSC stakeholder engagement",text:"DLA J68 should formally request stakeholder status with Marine Corps Systems Command (MCSC) on PE 0206624M Combat Services Support. USMC CSS PMs need DLA supply chain architecture inputs to design systems that work with DLA catalogues, ordering systems, and distribution networks. Quarterly coordination meeting — zero cost.",links:[{label:"MCSC (mcsc.marines.mil)",url:"https://www.mcsc.marines.mil/"},{label:"Navy BA4-8 Book",src:"NAVY48"}]},
+    {type:"mod",label:"Contested logistics co-sponsorship",text:"USMC ATD funds contested logistics tracking for dispersed MAGTF forces — the hardest version of DLA in-transit visibility. DLA Distribution should request co-sponsorship on USMC ATD logistics-tracking projects. USMC gets an operational supply chain partner; DLA gets technology validated in the most demanding logistics environment DoD operates in.",links:[{label:"Navy BA1-3 Book",src:"NAVY13"},{label:"MCSC",url:"https://www.mcsc.marines.mil/"}]}
+  ],
+  eps_refs:[12,15,6]
+};
+var FT1 = {id:"ft1",eps:[14],pri:"pri",types:["mod"],svcs:["army","navy","socom","af","mc","dhp","sf","darpa"],
+  title:"EPS 14: R&D Transition Partner — The Meta-Problem Behind Every Finding in This Tool",
+  sub:"Transition ownership and funding are not embedded in DLA R&D planning. Every free-rider opportunity and duplication risk in this cross-reference exists partly because DLA lacks a systematic mechanism to identify, claim, and transition Service R&D outputs.",
+  dark:"EPS 14 (R&D Transition Partner): Transition owners not identified at project start. Sustainment stakeholders not engaged early. Phase-gate decisions pushed to final months. Key sustainment orgs (ACE, J62) excluded from planning. This is the structural gap that makes every other gap in this tool worse.",
+  pes:["0604017A","0603640M","DHP-RDTE","0604386A"],
+  finding:"Every finding in this cross-reference tool — free-rider opportunities, duplication risks, modification paths — exists because DLA does not have a systematic R&D transition program. Army Robotics (0604017A) could transition to DLA Distribution, but there is no DLA transition PM assigned. Army Biotechnology Dem/Val (0604386A) is completing TRL 5-7 work with no DLA Disposition transition partner named. DHP ($973M) funds pharmaceutical supply R&D with no DLA Troop Support transition pathway. USMC ATD ($347M) funds contested logistics tracking with no DLA co-sponsorship. EPS 14 is the meta-problem. The other 14 findings in this tool are its symptoms.",
+  actions:[
+    {type:"mod",label:"Structural fix: assign a J68 Transition Liaison NOW",text:"DLA J68 should designate one analyst per major service (Army, Navy, AF, USMC) as a Service R&D Transition Liaison. Deliverable: maintain a running list of service programs approaching TRL 6-7 with DLA-relevant application. Review quarterly. Cost: zero new FTEs — a collateral duty assignment. This is the institutional fix EPS 14 requires.",links:[{label:"DLA RDT&E Justification Book",src:"DLA"},{label:"DoD R-1 Exhibit",src:"R1"}]},
+    {type:"mod",label:"Add transition planning to ALL DLA R&D contracts",text:"DLA J68 should add one standard contract clause to every new R&D contract and SBIR award: 'Performer shall identify a named DLA operational transition partner within 90 days of Phase I award.' This costs nothing and enforces the EPS 14 requirement structurally rather than aspirationally.",links:[{label:"DLA SBIR/STTR",src:"SBIR"},{label:"DLA RDT&E Book",src:"DLA"}]}
+  ],
+  eps_refs:[14,1,2,3,4,5,6,7,10,11,12,15,16]
+};
+var FINDINGS = [F0, F1, F2, F3, F4, F5, F6, F7, F8, FA1, FA2, FD1, FM1, FS1, FMC, FT1];
+
+var NEXT_PENDING = [
+
+  {svc:"Classified Programs", total:"Multiple services", desc:"Several classified PE numbers in R-1 with DLA-relevant mission descriptors. Requires cleared analysis environment.", url:"https://comptroller.war.gov/Portals/45/Documents/defbudget/FY2026/FY2026_r1.pdf"},
+];
+
+var STATS_DEF = [
+  {n:"16",  l:"Cross-reference findings across all services — tap to view all", oc:"applyFilter('type','all')"},
+  {n:"6",   l:"EPS gaps where service invests, DLA doesn't", oc:"showSidePanel('stat-dark')"},
+  {n:"$1.07B",l:"Documented FY26 service R&D with primary source evidence — tap to browse PE ledger", oc:"openPELedger()"},
+  {n:"4 of 6",l:"DLA SBIR topics with duplication or positioning risk", oc:"applyFilter('type','dup')"},
+  {n:"1",   l:"Classified programs pending cleared analysis", oc:"document.querySelector('.next-hdr').scrollIntoView({behavior:'smooth'})"},
+];
+
+var TYPE_FILTERS = [
+  {val:"all",  label:"All findings"},
+  {val:"free", label:"Free rider"},
+  {val:"dup",  label:"Duplication risk"},
+  {val:"mod",  label:"Modify & extend"},
+  {val:"sbir", label:"SBIR implication"},
+];
+var SVC_FILTERS = [
+  {val:"all",   label:"All"},
+  {val:"army",  label:"Army"},
+  {val:"navy",  label:"Navy"},
+  {val:"socom", label:"SOCOM"},
+  {val:"af",    label:"Air Force"},
+  {val:"dhp",   label:"Def Health"},
+  {val:"sf",    label:"Space Force"},
+  {val:"darpa", label:"DARPA"},
+  {val:"mc",    label:"Marine Corps"},
+];
+var LEGEND_ITEMS = [
+  {cls:"t-army", ls:"#1A5218", label:"Army", oc:"applyFilter('svc','army')"},
+  {cls:"t-navy", ls:"#0B2F60", label:"Navy/NAVWAR", oc:"applyFilter('svc','navy')"},
+  {cls:"t-socom",ls:"#5C2800", label:"SOCOM", oc:"applyFilter('svc','socom')"},
+  {cls:"t-free", ls:"#D0ECD8", label:"Free rider", oc:"applyFilter('type','free')"},
+  {cls:"t-dup",  ls:"#FADADD", label:"Duplication risk", oc:"applyFilter('type','dup')"},
+  {cls:"t-mod",  ls:"#E8DAEF", label:"Modify & extend", oc:"applyFilter('type','mod')"},
+  {cls:"t-sbir", ls:"#FEF9E7", label:"SBIR implication", oc:"applyFilter('type','sbir')"},
+];
+
+// ══════════════════════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════════════════════
+var typeF = 'all', svcF = 'all';
+
+// ══════════════════════════════════════════════════════════
+//  RENDER HELPERS — zero nested template literals
+// ══════════════════════════════════════════════════════════
+function srcCardHtml(s){
+  return '<div class="src-card">'
+    +'<div class="src-card-hdr"><span class="src-badge" style="background:'+s.color+'">'+s.badge+'</span><span class="src-title">'+s.title+'</span></div>'
+    +'<div class="src-card-body"><div class="src-desc">'+s.desc+'</div>'
+    +'<a href="'+s.url+'" target="_blank" class="src-link">&#x2197; Open document</a></div>'
+    +'</div>';
+}
+
+function epsTagHtml(e){
+  if(EPS[e]) return '<span class="eps-pill" data-eps="'+e+'" onclick="openEPS('+e+')" title="Click to see EPS '+e+' gap detail">EPS '+e+'</span>';
+  return '<span class="eps-pill">'+e+'</span>';
+}
+
+function svcTagHtml(s){
+  return '<span class="tag t-'+s+'" onclick="applyFilter(\'svc\',\''+s+'\')" title="Filter to '+s+'">'+s.toUpperCase()+'</span>';
+}
+
+function typeTagHtml(t){
+  var labels = {free:'Free rider',dup:'Duplication risk',mod:'Modify & extend',sbir:'SBIR implication'};
+  return '<span class="tag t-'+t+'" onclick="applyFilter(\'type\',\''+t+'\')" title="Filter to '+t+' findings">'+(labels[t]||t)+'</span>';
+}
+
+function peRowHtml(peId){
+  var pe = PE_INFO[peId]; if(!pe) return '';
+  var src = SOURCES.find(function(s){return s.key===pe.book;});
+  var isSBIR = pe.svc==='sbir';
+  var delta = !isSBIR && pe.fy25>0 ? Math.round((pe.fy26-pe.fy25)/pe.fy25*100) : null;
+  var deltaEl = (delta!==null) ? '<div class="delta '+(delta>=0?'up':'dn')+'">'+(delta>=0?'+':'')+delta+'% vs FY25</div>' : '';
+  var dollars = isSBIR ? '$100K Ph.I' : '$'+pe.fy26+'M';
+  var trlEl = pe.trl ? '<div style="font-size:.63rem;color:var(--grn);font-weight:600;margin-top:2px">'+pe.trl+'</div>' : '';
+  var pageEl = (pe.page && pe.page!=='—') ? '<div style="font-size:.63rem;color:var(--text3)">Justification book '+pe.page+'</div>' : '';
+  var linkUrl = src ? src.url : '#';
+  var srcLinkEl = src ? '<a href="'+src.url+'" target="_blank" class="src-link" style="font-size:.64rem">&#x2197; '+src.badge+'</a>' : '';
+  return '<tr>'
+    +'<td class="pe-id-cell" style="cursor:pointer;color:var(--steelLt)" onclick="openPE(\''+peId+'\')" title="Click for PE detail">'+peId+'</td>'
+    +'<td><a href="'+linkUrl+'" target="_blank" class="pe-link" title="Open justification book">'+pe.name+' <span class="ext">&#x2197;</span></a>'+pageEl+'</td>'
+    +'<td><span class="svc-chip t-'+pe.svc+'" onclick="applyFilter(\'svc\',\''+pe.svc+'\')">'+pe.svc.toUpperCase()+'</span></td>'
+    +'<td class="pe-dollars">'+dollars+deltaEl+trlEl+'</td>'
+    +'<td>'+srcLinkEl+'</td>'
+    +'</tr>';
+}
+
+function actionLinkHtml(lk){
+  if(lk.src){ var s=SOURCES.find(function(x){return x.key===lk.src;}); return s?'<a href="'+s.url+'" target="_blank" class="abox-link">'+lk.label+'</a>':''; }
+  if(lk.key){ var c=CONTACT_ORGS[lk.key]; return c?'<a href="'+c.url+'" target="_blank" class="abox-link">'+(lk.label||c.name)+' &#x2197;</a>':''; }
+  if(lk.url){ return '<a href="'+lk.url+'" target="_blank" class="abox-link">'+lk.label+' &#x2197;</a>'; }
+  return '';
+}
+
+function actionHtml(a){
+  var typeMap = {free:'free',dup:'dup',mod:'mod',sbir:'sbir'};
+  var links = (a.links||[]).map(actionLinkHtml).filter(Boolean).join('');
+  var linksEl = links ? '<div class="abox-links">'+links+'</div>' : '';
+  return '<div class="abox abox-'+(typeMap[a.type]||a.type)+'">'
+    +'<span class="abox-label">'+a.label+':</span>'+a.text
+    +linksEl+'</div>';
+}
+
+function epsRefHtml(e){
+  if(EPS[e]) return '<span class="eps-ref" onclick="openEPS('+e+')">EPS '+e+': '+EPS[e].name+' &#x2192;</span>';
+  return '<span class="eps-ref">'+e+'</span>';
+}
+
+function findingHtml(f){
+  var typeData = f.types.join(' ');
+  var svcData  = f.svcs.join(' ');
+  var epsClickable = f.eps.map(epsTagHtml).join('');
+  var tags = f.svcs.map(svcTagHtml).concat(f.types.map(typeTagHtml)).join('');
+  var peRows = f.pes.map(peRowHtml).join('');
+  var actions = f.actions.map(actionHtml).join('');
+  var dlaSrc = SOURCES.find(function(s){return s.key==='DLA';});
+  var r1Src  = SOURCES.find(function(s){return s.key==='R1';});
+  var epsRefs = f.eps_refs.map(epsRefHtml).join('');
+  var epsRefsEl = epsRefs ? '<div class="eps-refs">'+epsRefs+'</div>' : '';
+
+  return '<div class="fc '+f.pri+'" data-type="'+typeData+'" data-svc="'+svcData+'" id="'+f.id+'">'
+    +'<div class="fc-hdr" onclick="toggleFC(this)">'
+    +epsClickable
+    +'<div class="fc-mid">'
+    +'<div class="fc-title">'+f.title+'</div>'
+    +'<div class="fc-sub">'+f.sub+'</div>'
+    +'<div class="tags">'+tags+'</div>'
+    +'</div>'
+    +'<span class="fc-arr">&#x25BC;</span>'
+    +'</div>'
+    +'<div class="fc-body">'
+    +'<div class="bsec">'
+    +'<div class="bsec-hdr"><span class="bsec-label">DLA Gap</span>'
+    +'<div class="bsec-links"><a href="'+dlaSrc.url+'" target="_blank" class="src-link" style="font-size:.64rem">&#x2197; DLA RDT&amp;E Book</a></div></div>'
+    +'<div class="gap-brief"><div class="gap-brief-label">Zero/low coverage zone</div><div class="gap-brief-text">'+f.dark+'</div></div>'
+    +epsRefsEl
+    +'</div>'
+    +'<div class="bsec">'
+    +'<div class="bsec-hdr"><span class="bsec-label">Service Program Elements</span>'
+    +'<div class="bsec-links"><a href="'+r1Src.url+'" target="_blank" class="src-link" style="font-size:.64rem">&#x2197; R-1 Master Exhibit</a></div></div>'
+    +'<table class="pe-tbl"><thead><tr>'
+    +'<th style="cursor:pointer" title="Click PE ID for detail">PE Number</th>'
+    +'<th>Program Element</th><th>Service</th><th>FY2026</th><th>Source</th>'
+    +'</tr></thead><tbody>'+peRows+'</tbody></table>'
+    +'</div>'
+    +'<div class="bsec">'
+    +'<div class="bsec-hdr"><span class="bsec-label">Analysis &amp; Recommended Actions</span></div>'
+    +'<div class="finding-text">'+f.finding+'</div>'
+    +actions
+    +'</div>'
+    +'</div>'
+    +'</div>';
+}
+
+function nextCardHtml(n){
+  return '<div class="next-card">'
+    +'<div class="nc-svc">'+n.svc+'</div>'
+    +'<div class="nc-total">'+n.total+'</div>'
+    +'<div class="nc-desc">'+n.desc+'</div>'
+    +'<a href="'+n.url+'" target="_blank" class="nc-link">&#x2197; Budget document</a>'
+    +'</div>';
+}
+
+function statHtml(s){
+  return '<div class="stat" onclick="'+s.oc+'">'
+    +'<div class="n">'+s.n+'</div>'
+    +'<div class="l">'+s.l+'</div>'
+    +'<div class="arrow">&#x2192; click to filter</div>'
+    +'</div>';
+}
+
+function legendHtml(l){
+  return '<div class="leg" onclick="'+l.oc+'">'
+    +'<div class="ls" style="background:'+l.ls+';border:1px solid rgba(0,0,0,.12)"></div>'+l.label
+    +'</div>';
+}
+
+// ══════════════════════════════════════════════════════════
+//  RENDER FUNCTIONS
+// ══════════════════════════════════════════════════════════
+function renderSources(){
+  var body = document.getElementById('srcpanel-body');
+  body.innerHTML = '<div class="src-grid">'+SOURCES.map(srcCardHtml).join('')+'</div>';
+}
+function toggleSrcPanel(){
+  var p = document.getElementById('srcpanel');
+  p.classList.toggle('open');
+}
+function renderStats(){
+  document.getElementById('stats-row').innerHTML = STATS_DEF.map(statHtml).join('');
+}
+function renderFilters(){
+  document.getElementById('type-tabs').innerHTML = TYPE_FILTERS.map(function(f){
+    return '<button class="ftab '+(f.val==='all'?'on':'')+'" onclick="applyFilter(\'type\',\''+f.val+'\')">'+f.label+'</button>';
+  }).join('');
+  document.getElementById('svc-tabs').innerHTML = SVC_FILTERS.map(function(f){
+    return '<button class="ftab '+(f.val==='all'?'on':'')+'" onclick="applyFilter(\'svc\',\''+f.val+'\')">'+f.label+'</button>';
+  }).join('');
+}
+function renderLegend(){
+  document.getElementById('legend-row').innerHTML = LEGEND_ITEMS.map(legendHtml).join('');
+}
+function applyFilter(dim, val){
+  if(dim==='type') typeF=val; else svcF=val;
+  // Close side panel if open
+  document.getElementById('overlay').classList.remove('open');
+  document.getElementById('home-btn').style.display = 'none';
+  // Update tab button highlights
+  document.querySelectorAll('#type-tabs .ftab').forEach(function(b){ b.classList.remove('on'); });
+  document.querySelectorAll('#svc-tabs .ftab').forEach(function(b){ b.classList.remove('on'); });
+  document.querySelectorAll('#type-tabs .ftab').forEach(function(b){
+    var oc = b.getAttribute('onclick')||'';
+    if(oc.indexOf("'"+typeF+"'")>=0 || oc.indexOf('"'+typeF+'"')>=0) b.classList.add('on');
+  });
+  document.querySelectorAll('#svc-tabs .ftab').forEach(function(b){
+    var oc = b.getAttribute('onclick')||'';
+    if(oc.indexOf("'"+svcF+"'")>=0 || oc.indexOf('"'+svcF+'"')>=0) b.classList.add('on');
+  });
+  // Show/hide finding cards
+  var visible = 0;
+  document.querySelectorAll('#findings .fc').forEach(function(card){
+    var types=(card.dataset.type||'').split(' ');
+    var svcs=(card.dataset.svc||'').split(' ');
+    var tm=typeF==='all'||types.indexOf(typeF)>=0;
+    var sm=svcF==='all'||svcs.indexOf(svcF)>=0;
+    card.style.display=(tm&&sm)?'':'none';
+    if(tm&&sm) visible++;
+  });
+  // Scroll to findings section so user can see the result
+  var findingsEl = document.getElementById('findings');
+  if(findingsEl) setTimeout(function(){ findingsEl.scrollIntoView({behavior:'smooth', block:'start'}); }, 80);
+}
+function renderFindings(){
+  document.getElementById('findings').innerHTML = FINDINGS.map(findingHtml).join('');
+}
+function switchView(v){
+  var main = document.getElementById('view-main');
+  var eps  = document.getElementById('view-eps');
+  var btn  = document.getElementById('eps-view-btn');
+  if(v === 'eps'){
+    main.style.display = 'none';
+    eps.style.display  = 'block';
+    btn.textContent    = '← Findings';
+    btn.classList.add('active');
+    btn.onclick = function(){ switchView('main'); };
+    renderEpsIndex();
+  } else {
+    main.style.display = 'block';
+    eps.style.display  = 'none';
+    btn.textContent    = '☰ EPS Index';
+    btn.classList.remove('active');
+    btn.onclick = function(){ switchView('eps'); };
+  }
+}
+
+function renderEpsIndex(){
+  var grid = document.getElementById('eps-grid');
+  if(!grid || grid.innerHTML) return;
+  var svcColors = {army:'#5B7B3A',navy:'#1B3A6B',socom:'#7A5E00',af:'#2C3E6B',mc:'#8B1A1A',dhp:'#4A0E8F',sf:'#0A2342',darpa:'#1A1A2E',sbir:'#7A5E00'};
+  var keys = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16];
+  grid.innerHTML = keys.map(function(n){
+    var d = EPS[n];
+    if(!d) return '';
+    var related = FINDINGS.filter(function(f){ return f.eps_refs.indexOf(n) >= 0; });
+    var svcsSet = {};
+    related.forEach(function(f){ f.svcs.forEach(function(s){ svcsSet[s]=1; }); });
+    var svcs = Object.keys(svcsSet);
+    var countBadge = related.length
+      ? '<span class="eps-finding-count">'+related.length+' finding'+(related.length>1?'s':'')+'</span>'
+      : '<span class="eps-no-finding">No findings yet</span>';
+    var dots = svcs.map(function(s){
+      var c = svcColors[s] || '#999';
+      return '<span class="eps-svc-dot" style="background:'+c+'" title="'+s+'"></span>';
+    }).join('');
+    return '<div class="eps-card" onclick="openEPS('+n+')">'
+      +'<div class="eps-num">EPS '+n+'</div>'
+      +'<div class="eps-name">'+d.name+'</div>'
+      +'<div class="eps-desc">'+d.desc+'</div>'
+      +'<div class="eps-meta">'+countBadge+dots+'</div>'
+      +'</div>';
+  }).join('');
+}
+
+function renderNext(){
+  document.getElementById('next-grid').innerHTML = NEXT_PENDING.map(nextCardHtml).join('');
+}
+
+// ══════════════════════════════════════════════════════════
+//  SIDE PANEL
+// ══════════════════════════════════════════════════════════
+function openSide(){ document.getElementById('overlay').classList.add('open'); }
+function closeSideBtn(){
+  document.getElementById('overlay').classList.remove('open');
+  document.getElementById('home-btn').style.display = 'none';
+}
+function closeSide(e){ if(e.target===document.getElementById('overlay')) closeSideBtn(); }
+
+
+function openPELedger(){
+  document.getElementById('sp-type').textContent = 'FY2026 Evidence Ledger';
+  document.getElementById('sp-title').textContent = 'Documented Service R&D — Primary Sources';
+  document.getElementById('sp-sub').textContent = 'All dollar figures verified against FY2026 R-1 Exhibit (comptroller.war.gov) and official justification books';
+  var rows = '';
+  var svcs = {army:'var(--army)',navy:'var(--nvy)',socom:'var(--soc)'};
+  var svgBg = {army:'var(--armyLt)',navy:'var(--nvyLt)',socom:'var(--socLt)'};
+  var total = 0;
+  Object.keys(PE_INFO).forEach(function(id){
+    var pe = PE_INFO[id];
+    if(pe.svc==='sbir') return;
+    var fy26 = pe.fy26_total || pe.fy26;
+    total += fy26;
+    var delta = pe.fy25>0 ? Math.round((fy26-pe.fy25)/pe.fy25*100) : null;
+    var deltaEl = delta!==null ? '<span style="font-size:.62rem;color:'+(delta>=0?'var(--grn)':'var(--red)')+'"> ('+(delta>=0?'+':'')+delta+'%)</span>' : '';
+    rows += '<div style="border:1px solid var(--border);border-radius:7px;padding:12px 14px;margin-bottom:10px;cursor:pointer" data-peid="'+id+'" onclick="openPE(this.dataset.peid)">';
+    rows += '<div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:6px">';
+    rows += '<span style="font-family:IBM Plex Mono,monospace;font-size:.63rem;color:var(--text3);min-width:80px">'+id+'</span>';
+    rows += '<div style="flex:1"><div style="font-size:.82rem;font-weight:600;color:var(--navy)">'+pe.name+'</div>';
+    rows += '<div style="margin-top:2px"><span style="font-size:.59rem;font-weight:700;padding:2px 6px;border-radius:3px;background:'+(svgBg[pe.svc]||'var(--bg3)')+';color:'+(svcs[pe.svc]||'var(--text3)')+'">'+pe.svc.toUpperCase()+'</span>';
+    if(pe.trl) rows += '<span style="font-size:.6rem;color:var(--grn);font-weight:600;margin-left:6px">'+pe.trl+'</span>';
+    rows += '</div></div>';
+    rows += '<div style="text-align:right;white-space:nowrap"><div style="font-size:.88rem;font-weight:700;color:var(--navy)">$'+fy26.toFixed(1)+'M'+deltaEl+'</div>';
+    rows += '<div style="font-size:.6rem;color:var(--text3)">'+pe.ba+'</div></div>';
+    rows += '</div>';
+    if(pe.r1line) rows += '<div style="font-size:.68rem;color:var(--text3);font-family:IBM Plex Mono,monospace;margin-bottom:4px">R-1: '+pe.r1line+'</div>';
+    if(pe.dla_relevance) rows += '<div style="font-size:.73rem;color:var(--steelLt);line-height:1.45">&#x2192; '+pe.dla_relevance.substring(0,120)+'...</div>';
+    rows += '<div style="font-size:.65rem;color:var(--text3);margin-top:4px;font-style:italic">Click for full R-2 description and source text</div>';
+    rows += '</div>';
+  });
+  var body = '<div class="sp-sec">';
+  body += '<div style="background:var(--navy2);border-radius:8px;padding:12px 16px;margin-bottom:14px;display:flex;align-items:center;gap:16px">';
+  body += '<div><div style="font-size:.62rem;font-weight:600;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:2px">Total Documented FY2026</div>';
+  body += '<div style="font-size:1.4rem;font-weight:700;font-family:Libre Baskerville,serif;color:var(--amberLt)">$'+total.toFixed(0)+'M</div></div>';
+  body += '<div style="font-size:.72rem;color:rgba(255,255,255,.45);flex:1;line-height:1.55">Verified against FY2026 R-1 Exhibit (June 2025) and official service justification books. Excludes classified programs. Army + SOCOM only — Air Force, Space Force, Marine Corps, Defense Health Program analysis pending.</div>';
+  body += '</div>';
+  body += '<div style="font-size:.68rem;color:var(--text3);margin-bottom:10px">Tap any PE for R-2 program description, primary source citation, and DLA gap relevance</div>';
+  body += rows+'</div>';
+  body += '<div class="sp-sec"><div class="sp-sec-label">Primary Sources</div><div class="sp-link-row">';
+  body += '<a href="https://comptroller.war.gov/Portals/45/Documents/defbudget/FY2026/FY2026_r1.pdf" target="_blank" class="src-link">&#x2197; FY2026 R-1 Exhibit (All Services)</a>';
+  body += '<a href="https://comptroller.war.gov/Portals/45/Documents/defbudget/FY2026/budget_justification/pdfs/03_RDT_and_E/RDTE_SOCOM_PB_2026.pdf" target="_blank" class="src-link">&#x2197; SOCOM Justification Book</a>';
+  body += '<a href="https://www.asafm.army.mil/Portals/72/Documents/BudgetMaterial/2026/Discretionary%20Budget/rdte/RDTE%20-%20Vol%201%20-%20Budget%20Activities%201-3.pdf" target="_blank" class="src-link">&#x2197; Army BA1-3 Book</a>';
+  body += '<a href="https://www.asafm.army.mil/Portals/72/Documents/BudgetMaterial/2026/Discretionary%20Budget/rdte/RDTE%20-%20Vol%202%20-%20Budget%20Activity%204A.pdf" target="_blank" class="src-link">&#x2197; Army BA4A Book</a>';
+  body += '</div></div>';
+  document.getElementById('sp-body').innerHTML = body;
+  openSide();
+  document.getElementById('home-btn').style.display = 'inline-flex';
+}
+function goHome(){
+  closeSideBtn();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// ── openEPS helpers ──
+function buildPeRow(peId){
+  var pe = PE_INFO[peId]; if(!pe) return '';
+  var src = SOURCES.find(function(s){return s.key===pe.book;});
+  var delta = pe.fy25>0 ? Math.round((pe.fy26-pe.fy25)/pe.fy25*100) : null;
+  var svcColors = {army:'var(--army)',navy:'var(--nvy)',socom:'var(--soc)'};
+  var svcBg = {army:'var(--armyLt)',navy:'var(--nvyLt)',socom:'var(--socLt)'};
+  var h = '<tr style="cursor:pointer" onclick="openPE(\''+peId+'\')">';
+  h += '<td style="font-family:\'IBM Plex Mono\',monospace;font-size:.64rem;color:var(--text3);padding:8px 10px;border-bottom:1px solid var(--border)">'+peId+'</td>';
+  h += '<td style="padding:8px 10px;border-bottom:1px solid var(--border)">';
+  h += '<div style="font-size:.8rem;font-weight:500;color:var(--navy)">'+pe.name+'</div>';
+  h += '<div style="margin-top:3px"><span style="font-size:.59rem;font-weight:700;padding:2px 6px;border-radius:3px;background:'+(svcBg[pe.svc]||'var(--bg3)')+';color:'+(svcColors[pe.svc]||'var(--text3)')+'">'+pe.svc.toUpperCase()+'</span>';
+  if(pe.trl) h += '<span style="font-size:.6rem;color:var(--grn);font-weight:600;margin-left:4px">'+pe.trl+'</span>';
+  h += '</div></td>';
+  h += '<td style="font-family:\'IBM Plex Mono\',monospace;font-size:.72rem;font-weight:500;color:var(--navy);padding:8px 10px;border-bottom:1px solid var(--border);white-space:nowrap">$'+pe.fy26+'M';
+  if(delta!==null) h += '<span style="font-size:.62rem;color:'+(delta>=0?'var(--grn)':'var(--red)')+'"> ('+(delta>=0?'+':'')+delta+'%)</span>';
+  h += '</td><td style="padding:8px 10px;border-bottom:1px solid var(--border)">';
+  if(src) h += '<a href="'+src.url+'" target="_blank" class="src-link" style="font-size:.63rem" onclick="event.stopPropagation()">&#x2197; '+src.badge+'</a>';
+  h += '</td></tr>';
+  return h;
+}
+function buildSbirRow(id){
+  var pe = PE_INFO[id]; if(!pe) return '';
+  return '<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border)">'
+    +'<span style="font-family:\'IBM Plex Mono\',monospace;font-size:.64rem;color:var(--gld);min-width:52px">'+id+'</span>'
+    +'<span style="font-size:.78rem;color:var(--text2);flex:1">'+pe.name+'</span>'
+    +'<a href="https://www.dla.mil/Working-With-DLA/Small-Business/SBIR-STTR/" target="_blank" class="src-link" style="font-size:.63rem">&#x2197;</a>'
+    +'</div>';
+}
+function buildFindingRow(f){
+  var priLabel = f.pri==='pri'?'PRIORITY':f.pri==='hi'?'HIGH VALUE':'MODERATE';
+  var priBg = f.pri==='pri'?'var(--redLt)':f.pri==='hi'?'var(--amberXLt)':'var(--nvyLt)';
+  var priColor = f.pri==='pri'?'var(--red)':f.pri==='hi'?'var(--amber)':'var(--nvy)';
+  var typeTags = f.types.map(function(t){ return '<span style="font-size:.6rem;font-weight:600;padding:1px 5px;border-radius:3px;background:var(--bg3);color:var(--text3)">'+t+'</span>'; }).join(' ');
+  var oc = "closeSideBtn();setTimeout(function(){var el=document.getElementById('"+f.id+"');if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('open');}},150);";
+  return '<div style="padding:8px 0;border-bottom:1px solid var(--border);cursor:pointer" onclick="'+oc+'">'
+    +'<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">'
+    +'<span style="font-size:.6rem;font-weight:700;padding:2px 6px;border-radius:3px;background:'+priBg+';color:'+priColor+'">'+priLabel+'</span>'
+    +typeTags+'</div>'
+    +'<div style="font-size:.8rem;font-weight:500;color:var(--steelLt)">&#x2192; '+f.title+'</div>'
+    +'</div>';
+}
+
+function openEPS(n){
+  var d = EPS[n]; if(!d) return;
+  var dlaSrc = SOURCES.find(function(s){return s.key==='DLA';});
+  var r1Src  = SOURCES.find(function(s){return s.key==='R1';});
+  var relatedFindings = FINDINGS.filter(function(f){return f.eps_refs.indexOf(n)>=0;});
+  var allPeIds = [];
+  relatedFindings.forEach(function(f){ f.pes.forEach(function(id){ if(allPeIds.indexOf(id)<0) allPeIds.push(id); }); });
+  var servicePeIds = allPeIds.filter(function(id){ var pe=PE_INFO[id]; return pe&&pe.svc!=='sbir'; });
+  var sbirIds      = allPeIds.filter(function(id){ var pe=PE_INFO[id]; return pe&&pe.svc==='sbir'; });
+  var thS = 'text-align:left;padding:6px 10px;font-size:.6rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);border-bottom:2px solid var(--border)';
+  var peTableHtml = servicePeIds.length
+    ? '<div style="border:1px solid var(--border);border-radius:8px;overflow:hidden"><table style="width:100%;border-collapse:collapse"><thead><tr style="background:var(--bg3)"><th style="'+thS+'">PE</th><th style="'+thS+'">Program Element</th><th style="'+thS+'">FY26</th><th style="'+thS+'">Source</th></tr></thead><tbody>'+servicePeIds.map(buildPeRow).join('')+'</tbody></table></div><div style="font-size:.69rem;color:var(--text3);margin-top:6px">Click any row for PE detail and justification book link</div>'
+    : '<div style="font-size:.8rem;color:var(--text3);font-style:italic;padding:10px 0">No directly mapped service PEs identified yet. See findings below.</div>';
+  var sbirHtml = '';
+  if(sbirIds.length){
+    sbirHtml = '<div class="sp-sec"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><div style="font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.09em;color:var(--text3)">DLA SBIR Topics</div><a href="https://www.dla.mil/Working-With-DLA/Small-Business/SBIR-STTR/" target="_blank" class="src-link" style="font-size:.63rem">&#x2197; SBIR Portal</a></div>'+sbirIds.map(buildSbirRow).join('')+'</div>';
+  }
+  var rfHtml = relatedFindings.length ? relatedFindings.map(buildFindingRow).join('') : '<div style="font-size:.8rem;color:var(--text3);font-style:italic">No cross-reference findings mapped to this EPS yet.</div>';
+  var spsBadges = d.sps.map(function(s){ return '<span class="sp-badge">'+s+'</span>'; }).join('');
+  var body = '<div class="sp-sec"><div class="sp-sec-label">Problem Description</div><div class="sp-text">'+d.desc+'</div></div>';
+  body += '<div class="sp-sec"><div style="background:var(--redLt);border:1px solid var(--redBdr);border-radius:7px;padding:10px 13px;margin-bottom:10px"><div style="font-size:.61rem;font-weight:700;text-transform:uppercase;color:var(--red);margin-bottom:4px">DLA R&amp;D Coverage Gap</div><div style="font-size:.8rem;color:#7B241C">'+d.dark+'</div></div><div style="font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.09em;color:var(--text3);margin-bottom:6px">Sub-Problem Statements</div><div class="sp-badge-row">'+spsBadges+'</div></div>';
+  body += '<div class="sp-sec"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><div style="font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.09em;color:var(--text3)">Service R&amp;D — This Gap</div><a href="'+r1Src.url+'" target="_blank" class="src-link" style="font-size:.63rem">&#x2197; R-1 Source</a></div>'+peTableHtml+'</div>';
+  body += sbirHtml;
+  body += '<div class="sp-sec"><div style="font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.09em;color:var(--text3);margin-bottom:8px">Cross-Reference Findings &amp; Actions</div>'+rfHtml+'</div>';
+  body += '<div class="sp-sec"><div class="sp-sec-label">DLA Source Documents</div><div class="sp-link-row"><a href="'+dlaSrc.url+'" target="_blank" class="src-link">&#x2197; DLA RDT&amp;E Justification Book</a><a href="'+r1Src.url+'" target="_blank" class="src-link">&#x2197; DoD R-1 Exhibit</a></div></div>';
+  document.getElementById('sp-type').textContent = 'Enterprise Problem Statement '+d.n;
+  document.getElementById('sp-title').textContent = d.name;
+  document.getElementById('sp-sub').textContent = 'FY2025 DLA Gap Analysis \u00b7 50+ stakeholder interviews';
+  document.getElementById('sp-body').innerHTML = body;
+  openSide();
+  document.getElementById('home-btn').style.display = 'inline-flex';
+}
+
+function openPE(peId){
+  var pe = PE_INFO[peId]; if(!pe) return;
+  var src = SOURCES.find(function(s){return s.key===pe.book;});
+  var isSBIR = pe.svc==='sbir';
+  var fy26 = pe.fy26_total || pe.fy26;
+  var delta = !isSBIR && pe.fy25>0 ? Math.round((fy26-pe.fy25)/pe.fy25*100) : null;
+  document.getElementById('sp-type').textContent = isSBIR ? 'DLA SBIR Topic' : 'Program Element · '+pe.ba+' · '+pe.svc.toUpperCase();
+  document.getElementById('sp-title').textContent = pe.name;
+  document.getElementById('sp-sub').textContent = peId + ((pe.r1line) ? ' · '+pe.r1line : '');
+  var dollarsEl = isSBIR ? '$100K' : '$'+fy26+'M';
+  var deltaEl = delta!==null ? '<div class="n" style="color:'+(delta>=0?'var(--grn)':'var(--red)')+'">'+(delta>=0?'+':'')+delta+'%</div><div class="l">vs FY2025</div>' : '<div class="n">—</div><div class="l">FY2025 baseline</div>';
+  var trlEl = pe.trl ? '<div class="sp-stat"><div class="n" style="font-size:.9rem;color:var(--grn)">'+pe.trl+'</div><div class="l">TRL Estimate</div></div>' : '';
+  var body = '<div class="sp-sec"><div class="sp-stat-row">';
+  body += '<div class="sp-stat"><div class="n">'+dollarsEl+'</div><div class="l">FY2026 Request</div></div>';
+  body += '<div class="sp-stat">'+deltaEl+'</div>';
+  body += '<div class="sp-stat"><div class="n" style="font-size:.75rem">'+pe.ba+'</div><div class="l">Budget Activity</div></div>';
+  body += trlEl+'</div></div>';
+  if(pe.history){
+    body += '<div class="sp-sec"><div class="sp-sec-label">Budget History</div>';
+    body += '<div style="font-size:.76rem;color:var(--text2);font-family:IBM Plex Mono,monospace;line-height:1.6">'+pe.history+'</div></div>';
+  }
+  if(pe.r2desc){
+    body += '<div class="sp-sec"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">';
+    body += '<div class="sp-sec-label">R-2 Program Description</div>';
+    body += '</div>';
+    body += '<div style="font-size:.8rem;color:var(--text2);line-height:1.65;background:var(--bg3);padding:12px;border-radius:7px;border-left:3px solid var(--steelLt)">'+pe.r2desc+'</div>';
+    if(pe.r2source){
+      body += '<div style="font-size:.67rem;color:var(--text3);margin-top:6px;font-style:italic">Source: '+pe.r2source+'</div>';
+    }
+    body += '</div>';
+  }
+  if(pe.dla_relevance){
+    body += '<div class="sp-sec"><div class="sp-sec-label">DLA Gap Relevance</div>';
+    body += '<div style="background:var(--nvyLt);border:1px solid var(--nvyBdr);border-radius:7px;padding:10px 13px;">';
+    body += '<div style="font-size:.8rem;color:var(--nvy);line-height:1.6">'+pe.dla_relevance+'</div>';
+    body += '</div></div>';
+  }
+  body += '<div class="sp-sec"><div class="sp-sec-label">Primary Source Documents</div><div class="sp-link-row">';
+  if(pe.r1source) body += '<a href="'+pe.r1source+'" target="_blank" class="src-link">&#x2197; R-1 Source (R-1 Line '+((pe.r1line||'').split('Line ')[1]||'—')+')</a>';
+  if(src) body += '<a href="'+src.url+'" target="_blank" class="src-link">&#x2197; '+src.title+'</a>';
+  body += '<a href="https://comptroller.war.gov/Portals/45/Documents/defbudget/FY2026/FY2026_r1.pdf" target="_blank" class="src-link">&#x2197; FY2026 DoD Master R-1</a>';
+  if(isSBIR) body += '<a href="https://www.dla.mil/Working-With-DLA/Small-Business/SBIR-STTR/" target="_blank" class="src-link">&#x2197; DLA SBIR/STTR</a>';
+  body += '</div></div>';
+  var gapEps = [];
+  FINDINGS.forEach(function(f){ if(f.pes.indexOf(peId)>=0) f.eps_refs.forEach(function(n){ if(gapEps.indexOf(n)<0) gapEps.push(n); }); });
+  var gapBadges = gapEps.map(function(n){ return EPS[n]?'<span class="sp-badge" style="cursor:pointer;border-color:var(--nvyBdr);color:var(--steelLt)" onclick="openEPS('+n+')">&#x2192; EPS '+n+': '+EPS[n].name+'</span>':''; }).join('');
+  if(gapBadges) body += '<div class="sp-sec"><div class="sp-sec-label">DLA Gap Connections</div><div class="sp-badge-row">'+gapBadges+'</div></div>';
+  document.getElementById('sp-body').innerHTML = body;
+  openSide();
+}
+
+function openSource(key){
+  var s = SOURCES.find(function(x){return x.key===key;});
+  if(s) window.open(s.url, '_blank');
+}
+
+function showSidePanel(type){
+  if(type==='stat-dark'){
+    document.getElementById('sp-type').textContent = 'Gap Analysis Finding';
+    document.getElementById('sp-title').textContent = '6 EPS Gaps — Service Invests, DLA Does Not';
+    document.getElementById('sp-sub').textContent = 'Structural investment mismatch \u00b7 FY2026';
+    var rows = [15,10,5,16,12,4].map(function(n){
+      if(!EPS[n]) return '';
+      return '<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">'
+        +'<span style="font-family:\'IBM Plex Mono\',monospace;font-size:.65rem;color:var(--steelLt);min-width:50px;cursor:pointer" onclick="closeSideBtn();openEPS('+n+')">EPS '+n+'</span>'
+        +'<div style="flex:1"><div style="font-size:.8rem;font-weight:500;color:var(--navy)">'+EPS[n].name+'</div>'
+        +'<div style="font-size:.7rem;color:var(--red);margin-top:2px">'+EPS[n].dark+'</div></div>'
+        +'</div>';
+    }).join('');
+    var body = '<div class="sp-sec"><div class="sp-text">These six EPS areas have active Service RDT&amp;E investment but zero or near-zero DLA coverage. They represent the highest-value free-rider opportunities.</div></div>';
+    body += '<div class="sp-sec"><div class="sp-sec-label">EPS Gaps with Service Investment but No DLA R&amp;D</div>'+rows+'</div>';
+    body += '<div class="sp-sec"><div class="sp-sec-label">Source Documents</div><div class="sp-link-row">'
+      +'<a href="'+SOURCES[0].url+'" target="_blank" class="src-link">&#x2197; DoD R-1 Exhibit</a>'
+      +'<a href="'+SOURCES.find(function(s){return s.key==='DLA';}).url+'" target="_blank" class="src-link">&#x2197; DLA RDT&amp;E Justification Book</a>'
+      +'</div></div>';
+    document.getElementById('sp-body').innerHTML = body;
+    openSide();
+  }
+}
+
+// ══════════════════════════════════════════════════════════
+//  TOGGLE FINDING
+// ══════════════════════════════════════════════════════════
+function toggleFC(hdr){ hdr.closest('.fc').classList.toggle('open'); }
+
+// ══════════════════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════════════════
+renderSources();
+renderStats();
+renderFilters();
+renderLegend();
+renderFindings();
+renderNext();
+document.querySelectorAll('#type-tabs .ftab')[0].classList.add('on');
+document.querySelectorAll('#svc-tabs .ftab')[0].classList.add('on');
+
+</script>
+</body>
+</html>
